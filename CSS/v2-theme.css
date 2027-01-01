@@ -708,15 +708,6 @@ button.main_button {
   object-fit: cover;
 }
 
-.form-honeypot {
-  position: absolute !important;
-  left: -9999px !important;
-  width: 1px !important;
-  height: 1px !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
 .form-error-msg {
   color: #B91C1C;
   font-size: 0.875rem;
@@ -1334,3 +1325,47 @@ html body .emergency-support .emergency-card .emergency-icon i::before {
  -webkit-text-fill-color: #FFFFFF !important;
  filter: none !important;
 }
+
+/* ── Email forms ────────────────────────────────────────────────────────── */
+#main .form-email-status, .form-email-status {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 12px 0 0;
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#main .form-email-status p, .form-email-status p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+#main .form-email-status p + p, .form-email-status p + p { margin-top: 8px; }
+#main .form-email-status a, .form-email-status a {
+  color: #54378A;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#main .form-email-status.is-ready, .form-email-status.is-ready {
+  padding: 12px 14px;
+  background: #F3EFFB;
+  border: 1px solid #DDD3F3;
+  border-radius: 12px;
+  color: #1E293B;
+}
+#main .form-email-status .form-email-copy, .form-email-status .form-email-copy {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid #B9A8DD;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #54378A;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#main section.cta .form-email-status { text-align: center; }
+#main .form-error-msg { overflow-wrap: anywhere; }

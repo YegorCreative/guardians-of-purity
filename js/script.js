@@ -2,7 +2,7 @@ try {
   // Testimonial carousel
   const testimonials = document.querySelectorAll(".testimonial");
 
-  // Home updates form uses FormSubmit with validation in js/v2-ui.js
+  // Home updates form prepares an email in js/v2-ui.js
 
   // Start index section 1 JS
 
