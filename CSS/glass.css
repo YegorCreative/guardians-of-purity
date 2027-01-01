@@ -1258,9 +1258,13 @@ footer.footer {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  display: flex;
+  display: flex !important; /* script.js sets inline display:block */
   align-items: center;
   justify-content: center;
+  padding: 0;
+  line-height: 1;
+  font-size: 20px;
+  text-align: center;
   background: var(--gop-gradient);
   color: #FFFFFF;
   text-decoration: none;
