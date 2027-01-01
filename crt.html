@@ -5,463 +5,54 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Scripture Broadcast | Guardians of Purity</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<meta content="Encouraging Bible verses on purity, renewal, and walking in truth." name="description"/><meta content="app-id=6762563331" name="apple-itunes-app"/><meta content="#8E6BC4" name="theme-color"/><meta content="website" property="og:type"/><meta content="Guardians of Purity" property="og:site_name"/><meta content="Scripture Broadcast | Guardians of Purity" property="og:title"/><meta content="Encouraging Bible verses on purity, renewal, and walking in truth." property="og:description"/><meta content="https://guardiansofpurity.com/crt.html" property="og:url"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="Scripture Broadcast | Guardians of Purity" name="twitter:title"/><meta content="Encouraging Bible verses on purity, renewal, and walking in truth." name="twitter:description"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" name="twitter:image"/><link href="https://guardiansofpurity.com/crt.html" rel="canonical"/><link href="favicon.ico?v=20261231-glass2" rel="icon" sizes="any"/><link href="img/favicon-32x32.png?v=20261231-glass2" rel="icon" sizes="32x32" type="image/png"/><link href="img/apple-touch-icon.png?v=20261231-glass2" rel="apple-touch-icon" sizes="180x180"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
-<style>
-/* ===========================================================
-   Vintage CRT — adapted from Ben Evans (codepen ivorjetski/qEaRjBw)
-   Pure CSS, no images, no JS.
-   Modified: cube + scan-test hidden, broadcasts "Guardians of Purity"
-   =========================================================== */
-:root{
-  --body:#2d313b;
-  --body-hsl:30,7%,12%;
-  --none:hsla(0 0% 100% / 0);
-  --wht:#f2fdff;
-  --wht-hsl:30,20%,95%;
-  --cube:30rem;
-  --dark:hsla(var(--body-hsl),0.5);
-  --grey:#7fe160;
-  --time:10s;
-  --stime:0.5s;
-  --pixel-hsl:0,100,18;
-  --pixel:#0e1e2c;
-  --metal:#847e75;
-  --r:hsla(180,100%,50%,0.2);
-  --g:hsla(300,100%,50%,0.2);
-}
-*,*:before,*:after{box-sizing:border-box;}
-html,body{min-height:100%;margin:0;font-family:sans-serif;overflow:hidden;}
-body{min-height:100%;height:100vh;}
-input{visibility:hidden;}
-html{font-size:1.05svh;}
-@media (max-width:1100px){html{font-size:0.55svw;}}
-@media (orientation:portrait){html{font-size:0.76svw;}}
-
-content *,*:before,*:after,content:before,content:after{position:absolute;}
-crt div,screen>u,light,effects,test{width:100%;height:100%;}
-
-content{
-  box-shadow:0 0 0 2rem var(--body),0 0 5rem 2rem #000;
-  width:inherit;border-radius:4rem;
-  background:radial-gradient(circle at 100% 0,#d8d19d,#77533d,var(--body)) hsla(var(--wht-hsl),0.9);
-  display:block;
-}
-@media (orientation:landscape){
-  content{aspect-ratio:1.8/1;max-height:100svh;display:flex;margin:auto;}
-}
-body{
-  margin:auto;
-  background:radial-gradient(at 40% 40%,transparent,transparent,#a64c2f33),
-             linear-gradient(transparent,#780d7c33),var(--body);
-  display:flex;align-items:center;justify-content:center;
-}
-label{inset:0;margin:auto;cursor:pointer;}
-.squircle{border-radius:calc(100% - 19rem) / 43rem;inset:-50%;margin:auto;overflow:hidden;}
-
-content set,content crt,content panel,content knobs,content grill,
-content knobs div,content .badge,content span,content flex{position:relative;}
-.d-flex{display:flex;}
-.d-block{display:block;}
-flex{flex:1 1 auto;}
-.text-center{text-align:center;}
-.my-md{margin-block:1rem;}
-.mx-auto{margin-inline:auto;}
-.text-white{color:var(--wht);text-transform:uppercase;text-shadow:-0.1rem 0.1rem 0 var(--body),0.05rem -0.05rem 0 #fff;}
-
-set{
-  display:flex;padding:1rem;gap:2rem;margin:auto;width:100%;
-  filter:drop-shadow(0.2rem 0 0 #00ff0033) drop-shadow(-0.2rem 0 0 #ff00ff33);
-}
-set panel{flex:1 1 auto;}
-@media (orientation:portrait){set{flex-direction:column;}}
-set:after{
-  width:100%;height:100%;
-  background:radial-gradient(at 40% 40%,transparent,transparent,#a64c2f),
-             linear-gradient(transparent,#780d7c);
-  content:"";z-index:10;inset:0;mix-blend-mode:color;opacity:0.3;
-  filter:blur(2rem);border-radius:4rem;pointer-events:none;
-}
-
-panel{
-  display:flex;flex-direction:column;gap:1rem;border-radius:3rem;
-  padding:1rem;margin:-1rem;background:var(--body);
-  box-shadow:-0.1rem 0.1rem 0.1rem #00000033,inset 0 0 0.5rem #423d3a,-0.5rem 0.5rem 0.5rem #36323a;
-}
-@media (orientation:portrait){panel{flex-direction:row;}}
-
-grill,knobs{
-  display:flex;flex:1 1 auto;justify-content:center;height:100%;
-  flex-direction:column;gap:1rem;background:#3a353e;padding:1rem;
-  border-radius:2rem;border:solid 1rem #44424e;
-  box-shadow:inset -0.5rem 0.5rem 0.5rem var(--dark),-0.5rem 0.5rem 0.5rem #36323a;
-}
-grill:after,knobs:after{
-  width:100%;height:100%;
-  background:radial-gradient(at 60% 40%,var(--wht),transparent);
-  content:"";transform:translate3d(-1rem,0,0);border-radius:1rem;z-index:2;opacity:0.1;
-}
-grill speaker{
-  max-width:80%;max-height:80%;background:var(--body);
-  background:conic-gradient(from 180deg,var(--body),#1e2128,var(--body));
-  margin:auto;border-radius:50%;inset:0;
-  box-shadow:-0.5rem 0.5rem 0.5rem hsla(var(--wht-hsl),0.1),0.5rem -0.5rem 0.5rem hsla(var(--body-hsl),0.5);
-}
-grill > u{
-  display:block;height:1rem;background:#44424e;border-radius:0.5rem;
-  box-shadow:-0.5rem 0.5rem 0.5rem var(--dark),inset -0.2rem 0.2rem 0.2rem hsla(var(--wht-hsl),0.1);
-  position:relative;z-index:1;
-}
-@media (orientation:portrait){grill > u{height:0.98rem;}}
-
-knobs div{
-  border-radius:0.5rem;
-  background:repeating-linear-gradient(90deg,transparent,transparent 0.5rem,hsla(var(--body-hsl),0.01) 0.5rem,hsla(var(--wht-hsl),0.025) 1rem),
-             radial-gradient(at 30% 70%,hsla(var(--body-hsl),0.5),transparent),#454149;
-  box-shadow:-0.5rem 0.5rem 0.5rem var(--dark),
-             inset -0.2rem 0.2rem 0.2rem hsla(var(--wht-hsl),0.1),
-             inset 0 0 0 1rem #44424e,
-             inset -1.25rem 1.25rem 0.5rem var(--dark);
-  padding:2rem;
-}
-knobs div:nth-of-type(1),knobs div:nth-of-type(2){flex:1 1 auto;}
-
-.badge{
-  width:8em;height:6em;display:block;border-radius:0.5em;
-  background:linear-gradient(45deg,#908e95,#928b90,#a3a3a8,#575356);
-  box-shadow:-0.25em 0.25em 0.25em var(--dark),
-             inset -0.2em 0.2em 0.2em hsla(var(--wht-hsl),0.1),
-             inset 0 0 0 0.5em #44424e,
-             inset -0.75em 0.75em 0.5em var(--dark);
-  margin:auto;z-index:3;transition:all 0.2s ease-in-out;
-}
-.badge:hover{filter:brightness(1.2) contrast(1.2);}
-
-[for="on-off"],.power u,.tuning u{position:relative;display:block;}
-[for="on-off"],[for="on-off"]:before,[for="on-off"]:after,
-.power u,.power u:before,.power u:after,
-.tuning u,.tuning u:before,.tuning u:after{aspect-ratio:1/1;border-radius:50%;}
-
-[for="on-off"]{
-  width:6em;background:var(--body);
-  box-shadow:-0.2em 0.2em 0.2em hsla(var(--wht-hsl),0.1),0.2em -0.2em 0.2em hsla(var(--body-hsl),0.5);
-  cursor:pointer;z-index:5;
-}
-[for="on-off"]:after,[for="on-off"]:before{content:"";width:4em;inset:0;margin:auto;}
-[for="on-off"]:after{background:radial-gradient(transparent,#ff0199,transparent);mix-blend-mode:lighten;opacity:0;}
-[for="on-off"]:before{
-  background:#792e5b;
-  box-shadow:-1em 1em 1em hsla(var(--body-hsl),0.5),
-             inset -1em 1em 1em hsla(var(--body-hsl),0.5),
-             inset -0.25em 0.25em 0.1em hsla(var(--wht-hsl),0.5),
-             inset 0.25em -0.25em 0.1em hsla(var(--body-hsl),0.5),
-             inset 0 0 0 0.5em var(--metal),
-             inset 0 0 0 0.6em var(--body),
-             inset -0.6em 0.6em 0 hsla(var(--wht-hsl),0.5),
-             inset 0.6em -0.6em 0 hsla(var(--body-hsl),0.5),
-             inset 0 0 0 0.8em hsla(var(--body-hsl),0.2);
-  transition:all 0.2s ease-in-out;
-}
-[for="on-off"]:hover:before,[for="on-off"]:focus:before{filter:brightness(1.2) contrast(1.2);}
-
-body:has(#on-off:checked) [for="on-off"]:before{
-  filter:brightness(1.5) contrast(1.2);
-  box-shadow:inset 0 0 0.2em 0.1em var(--body),
-             inset -1em 1em 1em hsla(var(--body-hsl),0.5),
-             inset -0.25em 0.25em 0.1em hsla(var(--wht-hsl),0.5),
-             inset 0.25em -0.25em 0.1em hsla(var(--body-hsl),0.5),
-             inset 0 0 0 0.5em var(--metal),
-             inset 0 0 0 0.6em var(--body),
-             inset -0.6em 0.6em 0 hsla(var(--wht-hsl),0.5),
-             inset 0.6em -0.6em 0 hsla(var(--body-hsl),0.5),
-             inset 0 0 0 0.8em hsla(var(--body-hsl),0.2);
-}
-body:has(#on-off:checked) [for="on-off"]:after{opacity:0.5;}
-
-.power > u,.vol > u,.tuning > u{
-  width:6em;background:var(--body);
-  box-shadow:-0.2em 0.2em 0.2em hsla(var(--wht-hsl),0.1),0.2em -0.2em 0.2em hsla(var(--body-hsl),0.5);
-  z-index:5;inset:0;margin:auto;
-}
-.power > u > u:before,.vol > u > u:before,.tuning > u > u:before,
-.power > u > u > u:before,.vol > u > u > u:before,.tuning > u > u > u:before{
-  content:"";width:5em;inset:0;margin:auto;
-}
-.power > u > u > u:before,.vol > u > u > u:before,.tuning > u > u > u:before{
-  border:dashed 0.1em var(--body);
-}
-.power > u > u:before,.vol > u > u:before,.tuning > u > u:before{
-  background:linear-gradient(45deg,#908e95,#575356,#a3a3a8);
-  box-shadow:-1em 1em 1em hsla(var(--body-hsl),0.5),
-             inset -1em 1em 1em hsla(var(--body-hsl),0.5),
-             inset -0.25em 0.25em 0.1em hsla(var(--wht-hsl),0.5),
-             inset 0.25em -0.25em 0.1em hsla(var(--body-hsl),0.5),
-             inset 0 0 0 0.5em var(--metal),
-             inset 0 0 0 0.6em var(--body),
-             inset -0.6em 0.6em 0 hsla(var(--wht-hsl),0.5),
-             inset 0.6em -0.6em 0 hsla(var(--body-hsl),0.5),
-             inset 0 0 0 0.8em hsla(var(--body-hsl),0.2);
-}
-.power > u > u:after,.vol > u > u:after,.tuning > u > u:after{
-  background:var(--wht);height:0.5em;border-radius:0.25em;
-  box-shadow:inset -0.15em 0.15em 0.15em hsla(var(--body-hsl),0.5);
-  content:"";width:0.5em;inset:0;margin:auto;transform:translate3d(0,-1em,0);
-}
-.tuning > u{width:10em;margin:auto;}
-.tuning > u > u{width:10em;position:absolute;}
-.tuning > u > u:before,.tuning > u > u > u:before{content:"";width:9em;inset:0;margin:auto;}
-.tuning > u > u:after{height:2em;border-radius:0.25em;width:0.5em;transform:translate3d(0,-2em,0);}
-
-dial,dialvol{width:10em;aspect-ratio:1/1;display:flex;flex-wrap:wrap;z-index:6;}
-dial label,dialvol label{width:50%;height:50%;position:relative;}
-dialvol{width:6em;top:0;}
-
-.vol u u,.tuning u u{transform:rotate(1deg);}
-.vol u u,.vol u u:before,.tuning u u,.tuning u u:before{transition:all 0.5s ease-in-out;}
-
-/* ============== CRT BODY ============== */
-crt{
-  aspect-ratio:4/3;margin:0.5rem;border:1rem solid #dad9b3;border-radius:6rem;
-  box-shadow:0 0 0 1rem #41423a,inset 0 0 0.5rem 3rem #423d3a,-0.5rem 0.5rem 0.5rem 2rem #36323a;
-  height:88rem;z-index:3;flex:0 0 auto;
-}
-crt > div,crt screen,crt light,crt effects{transform-style:preserve-3d;perspective:500rem;}
-crt > div *,crt > div *:before,crt > div *:after,
-crt screen *,crt screen *:before,crt screen *:after,
-crt light *,crt light *:before,crt light *:after,
-crt effects *,crt effects *:before,crt effects *:after,
-crt > div:before,crt > div:after,crt screen:before,crt screen:after,
-crt light:before,crt light:after,crt effects:before,crt effects:after{
-  content:"";left:0;top:0;transform-style:preserve-3d;
-}
-crt:before{
-  width:calc(100% + 4rem);height:calc(100% + 4rem);border-radius:3rem;content:"";
-  right:0;top:0;margin:-2rem;z-index:-2;
-  background:repeating-linear-gradient(90deg,transparent,transparent 0.5rem,hsla(var(--body-hsl),0.01) 0.5rem,hsla(var(--wht-hsl),0.025) 1rem),
-             radial-gradient(at 30% 70%,hsla(var(--body-hsl),0.5),transparent),#454149;
-  box-shadow:-1.5rem 1.5rem 1.5rem var(--dark),
-             inset -0.2rem 0.2rem 0.2rem hsla(var(--wht-hsl),0.1),
-             inset 0 0 0 1rem #44424e,
-             inset -1.25rem 1.25rem 0.5rem var(--dark),
-             0 0 0 1rem var(--body);
-}
-crt > div{width:80%;height:75%;overflow:hidden;margin:auto;inset:0;}
-
-/* boot animation */
-crt > div,crt effects{transform:scaleY(0) scaleX(0);}
-body:has(#on-off:checked) crt > div,
-body:has(#on-off:checked) crt effects{animation:on 2s ease-in-out forwards;}
-@keyframes on{
-  30%{transform:scaleY(0.01) scaleX(0.02);}
-  40%{transform:scaleY(0.01) scaleX(1);}
-  49%{transform:scaleY(0.7) scaleX(0.7);}
-  48%,50%,69%,71%,79%,81%,100%{transform:scaleY(1) scaleX(1);}
-  70%,80%{transform:scaleY(-1) scaleX(1);}
-}
-
-screen{
-  width:calc(100% - 2rem);height:calc(100% - 2rem);overflow:hidden;
-  border-radius:4.5rem;border:1rem solid #76767a;margin:1rem;
-}
-screen > u > u{margin:auto;filter:blur(1rem);}
-screen > u > u:nth-of-type(3),screen > u u:nth-of-type(4){
-  width:100rem;height:100rem;
-  background:linear-gradient(45deg,#484140,#6f6b6c,#343342);
-  transform:translate3d(0,-50rem,0) rotate(45deg);inset:auto 0 0 0;
-}
-screen > u u:nth-of-type(4){
-  background:linear-gradient(45deg,#969da4,#808797,#d2d0b7,#4d4749);
-  transform:translate3d(0,62rem,0) rotate(45deg);
-}
-screen > u u:nth-of-type(2),screen > u u:nth-of-type(1){
-  width:50rem;height:100%;background:linear-gradient(#4f484b,#eef1f4,#36323a);
-}
-screen > u u:nth-of-type(1){inset:0 0 0 auto;background:linear-gradient(#36323a,#423a45,#4f484b);}
-screen > u:nth-of-type(2){filter:drop-shadow(0 0 1rem #39343c);}
-screen > u:nth-of-type(2):before,screen > u:nth-of-type(2):after{
-  inset:0;margin:auto;background:linear-gradient(90deg,#545561,#5b585d,#7d7d79,#3d3a3f);filter:blur(0.5rem);
-}
-screen > u:nth-of-type(2):before{
-  width:calc(100% - 18rem);height:calc(100% - 10rem);
-  border-radius:calc(100% - 39rem) / 7rem;z-index:1;background-size:105%;
-}
-screen > u:nth-of-type(2):after{
-  width:calc(100% - 12rem);height:calc(100% - 20rem);
-  border-radius:5rem / calc(100% - 33rem);
-}
-screen > u:nth-of-type(3){
-  filter:drop-shadow(-0.5rem 0.5rem 0.5rem #eef1f4) drop-shadow(0.5rem -0.5rem 0.5rem var(--body));
-}
-screen > u:nth-of-type(3):before{
-  width:calc(100% - 24rem);height:calc(100% - 14rem);
-  border-radius:calc(100% - 32rem) / 8rem;inset:0;margin:auto;z-index:1;background:var(--body);
-}
-screen > u:nth-of-type(3):after{
-  width:calc(100% - 18rem);height:calc(100% - 24rem);
-  border-radius:24rem / calc(100% - -134rem);inset:0;margin:auto;background:var(--body);
-}
-
-crt effects{
-  width:calc(100% - 26rem);height:calc(100% - 21rem);filter:contrast(1);
-}
-crt effects:before,crt effects:after{
-  width:200%;height:200%;left:-50%;top:-50%;opacity:0.5;
-}
-crt effects:before{
-  background:repeating-linear-gradient(transparent,transparent 0.5rem,var(--pixel) 0.5rem,var(--pixel) 1rem);
-  background-size:100% 1rem;animation:pixels2 1s infinite linear;
-}
-crt effects:after{
-  background:repeating-linear-gradient(90deg,var(--r),var(--g) 5px),
-             repeating-linear-gradient(transparent,var(--pixel) 5px);
-  animation:pixels3 1s infinite linear;
-}
-@keyframes pixels3{100%{transform:translate3d(10px,-20px,0);}}
-@keyframes pixels2{100%{transform:translate3d(0,-5rem,0);}}
-
-light{filter:blur(0.2rem);}
-light:before{
-  width:calc(100% - 24rem);height:calc(100% - 19rem);
-  border-radius:calc(100% - 19rem) / 43rem;inset:0;margin:auto;
-  background:radial-gradient(circle at 100% 50%,transparent,var(--body)),
-             radial-gradient(circle at 0 50%,transparent,var(--wht) 77%,transparent);
-  opacity:0.5;filter:blur(1rem);
-}
-
-/* ============== BROADCAST: Guardians of Purity ============== */
-gop{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;gap:0.6rem;
-  padding:6rem 4rem;
-  font-family:'Playfair Display',Georgia,serif;color:var(--grey);
-  text-shadow:
-    0 0 0.6rem rgba(127,225,96,0.7),
-    0 0 1.6rem rgba(127,225,96,0.5),
-    0 0 3.2rem rgba(127,225,96,0.35),
-    -0.15rem 0 0 rgba(255,0,255,0.45),
-    0.15rem 0 0 rgba(0,255,255,0.45);
-  letter-spacing:0.06em;line-height:1;opacity:0;z-index:5;
-}
-body:has(#on-off:checked) gop{animation:gop-fade 0.6s ease-out 1.4s forwards, gop-out 0.8s ease-in 6.2s forwards;}
-@keyframes gop-fade{
-  0%{opacity:0;filter:blur(2rem) brightness(2);transform:scale(0.94);}
-  100%{opacity:1;filter:blur(0) brightness(1);transform:scale(1);}
-}
-@keyframes gop-out{
-  0%{opacity:1;filter:blur(0);}
-  100%{opacity:0;filter:blur(1.2rem);transform:scale(0.96);}
-}
-gop big{display:block;font-size:6rem;font-weight:700;line-height:1;animation:gop-flicker 4s infinite;position:relative !important;}
-gop mid{display:block;font-size:2.6rem;font-style:italic;font-weight:400;opacity:0.85;line-height:1;position:relative !important;margin:0.6rem 0;}
-gop small{
-  display:block;margin-top:1.4rem;font-family:'Roboto Mono','Courier New',monospace;
-  font-size:1.6rem;letter-spacing:0.45em;color:rgba(127,225,96,0.75);
-  text-shadow:0 0 0.4rem rgba(127,225,96,0.5);
-  animation:gop-blink 1.6s ease-in-out infinite;position:relative !important;
-}
-@keyframes gop-flicker{
-  0%,92%,100%{filter:brightness(1);}
-  93%{filter:brightness(1.4);}
-  94%{filter:brightness(0.85);}
-  95%{filter:brightness(1.2);}
-}
-@keyframes gop-blink{0%,100%{opacity:0.85;}50%{opacity:0.35;}}
-
-/* ============== VERSE ROTATION (5 verses × 5s = 25s loop) ============== */
-verses{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  padding:6rem 5rem;text-align:center;pointer-events:none;
-  font-family:'Playfair Display',Georgia,serif;color:var(--grey);
-  text-shadow:
-    0 0 0.6rem rgba(127,225,96,0.7),
-    0 0 1.6rem rgba(127,225,96,0.5),
-    0 0 3.0rem rgba(127,225,96,0.35),
-    -0.12rem 0 0 rgba(255,0,255,0.4),
-    0.12rem 0 0 rgba(0,255,255,0.4);
-  opacity:0;
-}
-body:has(#on-off:checked) verses{animation:verses-show 0.6s ease-out 7.2s forwards;}
-@keyframes verses-show{0%{opacity:0;}100%{opacity:1;}}
-
-verses verse{
-  position:absolute !important;
-  top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;
-  width:100% !important;height:100% !important;
-  display:grid !important;
-  grid-template-rows:1fr auto auto 1fr;
-  justify-items:center;align-items:center;
-  padding:6rem 5rem;
-  text-align:center;
-  opacity:0;transform:scale(0.96);
-}
-verses verse q{
-  grid-row:2;
-  display:block;font-size:2.6rem;font-weight:700;font-style:italic;line-height:1.25;
-  max-width:55rem;letter-spacing:0.02em;quotes:"\201C" "\201D";
-  position:static !important;inset:auto !important;
-  margin:0 auto;text-align:center;
-}
-verses verse q::before{content:open-quote;margin-right:0.2rem;opacity:0.7;position:static !important;}
-verses verse q::after{content:close-quote;margin-left:0.2rem;opacity:0.7;position:static !important;}
-verses verse cite{
-  grid-row:3;
-  display:block;font-family:'Roboto Mono','Courier New',monospace;
-  font-size:1.4rem;font-style:normal;letter-spacing:0.35em;text-transform:uppercase;
-  color:rgba(127,225,96,0.78);
-  position:static !important;inset:auto !important;margin-top:1.6rem;
-}
-
-body:has(#on-off:checked) verses verse{
-  animation:verse-cycle 25s ease-in-out 7.4s infinite;
-}
-body:has(#on-off:checked) verses verse:nth-of-type(2){animation-delay:12.4s;}
-body:has(#on-off:checked) verses verse:nth-of-type(3){animation-delay:17.4s;}
-body:has(#on-off:checked) verses verse:nth-of-type(4){animation-delay:22.4s;}
-body:has(#on-off:checked) verses verse:nth-of-type(5){animation-delay:27.4s;}
-
-@keyframes verse-cycle{
-  0%   {opacity:0;transform:scale(0.96) translateY(1rem);filter:blur(1.2rem);}
-  6%   {opacity:1;transform:scale(1) translateY(0);filter:blur(0);}
-  18%  {opacity:1;transform:scale(1) translateY(0);filter:blur(0);}
-  20%  {opacity:0;transform:scale(0.98) translateY(-0.6rem);filter:blur(1rem);}
-  100% {opacity:0;}
-}
-
-.sig{
-  height:9.25em;overflow:hidden;border-radius:0.5em;font-size:0.8em;color:var(--wht);
-  width:6.5em;transform:skewX(10deg) scaleY(0.45) rotate(2deg);inset:0;margin:auto;
-  mix-blend-mode:overlay;filter:drop-shadow(-0.5rem 0.5rem 0.5rem var(--dark));
-}
-.sig:before{
-  content:"";top:0;left:0;width:5em;height:5em;background:currentColor;
-  transform:translate3d(-2.5em,0,0) rotate(-45deg);
-  box-shadow:-3em 3em 0 0 currentColor;border-radius:0.5em 2em 0.5em 2em;
-}
-
-@media (orientation:portrait){
-  panel{font-size:2rem;}
-  grill{flex-grow:3;}
-}
-@media (orientation:landscape){
-  grill > u:nth-of-type(n+23){display:none;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  body:has(#on-off:checked) crt > div,
-  body:has(#on-off:checked) crt effects{
-    animation:none !important;transform:scaleY(1) scaleX(1) !important;
-  }
-  gop,gop big,gop small,crt effects:before,crt effects:after{animation:none !important;opacity:1 !important;}
-}
-
-/* Bright surroundings; retain the retro television itself */
-html body{
- background:linear-gradient(135deg,#FFFFFF 0%,#F3EFFB 50%,#EDF3FC 100%) !important;
-}
-</style>
-<meta content="Encouraging Bible verses on purity, renewal, and walking in truth." name="description"/><meta content="app-id=6762563331" name="apple-itunes-app"/><meta content="#8E6BC4" name="theme-color"/><meta content="website" property="og:type"/><meta content="Guardians of Purity" property="og:site_name"/><meta content="Scripture Broadcast | Guardians of Purity" property="og:title"/><meta content="Encouraging Bible verses on purity, renewal, and walking in truth." property="og:description"/><meta content="https://guardiansofpurity.com/crt.html" property="og:url"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="Scripture Broadcast | Guardians of Purity" name="twitter:title"/><meta content="Encouraging Bible verses on purity, renewal, and walking in truth." name="twitter:description"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" name="twitter:image"/><link href="https://guardiansofpurity.com/crt.html" rel="canonical"/><link href="favicon.ico?v=20261231" rel="icon" sizes="any"/><link href="img/favicon-32x32.png?v=20261231" rel="icon" sizes="32x32" type="image/png"/><link href="img/apple-touch-icon.png?v=20261231" rel="apple-touch-icon" sizes="180x180"/></head>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="CSS/glass.css?v=20261231-glass2" rel="stylesheet"/>
+</head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="separated_block first">
+<div class="gop-mobile-bar">
+<a class="logo" href="index.html">
+<img alt="Guardians of Purity" class="logo-img" decoding="async" height="36" loading="eager" src="img/logo.webp" width="36"/>
+<span class="logo-brand-text">Guardians of Purity</span>
+</a>
+<button aria-controls="gop-sidebar" aria-expanded="false" aria-label="Toggle navigation menu" class="nav-toggle" id="nav-toggle" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+</button>
+</div>
+<div aria-hidden="true" class="gop-drawer-backdrop" id="gop-drawer-backdrop"></div>
+<header class="header gop-sidebar" id="gop-sidebar">
+<div class="gop-sidebar__top">
+<a class="logo" href="index.html">
+<img alt="Guardians of Purity" class="logo-img" decoding="async" height="36" loading="eager" src="img/logo.webp" width="36"/>
+<span class="logo-brand-text">Guardians of Purity</span>
+</a>
+<button aria-label="Close navigation menu" class="gop-drawer-close" id="gop-drawer-close" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+</button>
+</div>
+<nav aria-label="Main navigation" class="navbar" id="main-nav">
+<div class="tvnav" id="primary-nav-menu">
+<a class="tvnav__item" data-nav="home" href="index.html"><span aria-hidden="true" class="tvnav__icon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="18"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span><span class="tvnav__label">Home</span></a>
+<a class="tvnav__item" data-nav="journey" href="journey.html"><span aria-hidden="true" class="tvnav__icon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="tvnav__label">Journey</span></a>
+<a class="tvnav__item" data-nav="resources" href="resources.html"><span aria-hidden="true" class="tvnav__icon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="18"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13A2.5 2.5 0 0 1 19.5 21H14a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4.5A2.5 2.5 0 0 1 2 18.5Z"/><path d="M12 4v18"/></svg></span><span class="tvnav__label">Resources</span></a>
+<a class="tvnav__item" data-nav="stories" href="success-stories.html"><span aria-hidden="true" class="tvnav__icon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="18"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg></span><span class="tvnav__label">Stories</span></a>
+<a class="tvnav__item" data-nav="prayer" href="prayer.html"><span aria-hidden="true" class="tvnav__icon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="18"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="tvnav__label">Prayer</span></a>
+<a class="tvnav__item" data-nav="contact" href="contacts.html"><span aria-hidden="true" class="tvnav__icon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="18"><rect height="16" rx="2" width="20" x="2" y="4"/><path d="m22 7-10 6L2 7"/></svg></span><span class="tvnav__label">Contact</span></a>
+<a class="tvnav__item" data-nav="about" href="about.html"><span aria-hidden="true" class="tvnav__icon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="tvnav__label">About</span></a>
+</div>
+</nav>
+<div class="gop-sidebar__app">
+<a aria-label="Download Guardians of Purity on the App Store" class="app-store-badge-link" href="https://apps.apple.com/us/app/guardians-of-purity/id6762563331" rel="noopener noreferrer" target="_blank">
+<img alt="Download on the App Store" class="app-store-badge-img" decoding="async" height="40" loading="lazy" src="img/app-store-badge.svg" width="120"/>
+</a>
+</div>
+</header>
+</div>
+<main id="main" role="main">
+<section class="crt-glass-stage">
 <content>
 <set>
 <crt>
@@ -529,5 +120,46 @@ html body{
 </set>
 </content>
 <input id="on-off" name="tv" type="checkbox"/>
+</section>
+</main>
+<div class="separated_block last">
+<footer class="footer separated_block_corner" id="footer" role="contentinfo">
+<nav aria-label="Footer navigation" class="footer-nav">
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Explore</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="journey.html">Journey</a></li>
+<li><a class="footer-link" href="prayer.html">Prayer</a></li>
+<li><a class="footer-link" href="resources.html">Resources</a></li>
+<li><a class="footer-link" href="success-stories.html">Stories</a></li>
+<li><a class="footer-link" href="about.html">About</a></li>
+</ul>
+</div>
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Support</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="faq.html">FAQ</a></li>
+<li><a class="footer-link" href="contacts.html">Contact</a></li>
+<li><a class="footer-link" href="support.html">Support</a></li>
+</ul>
+</div>
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Legal</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="privacy-policy.html">Privacy Policy</a></li>
+<li><a class="footer-link" href="terms.html">Terms of Use</a></li>
+</ul>
+</div>
+</nav>
+<div class="footer-app-badge">
+<a aria-label="Download Guardians of Purity on the App Store" class="app-store-badge-link" href="https://apps.apple.com/us/app/guardians-of-purity/id6762563331" rel="noopener noreferrer" target="_blank">
+<img alt="Download on the App Store" class="app-store-badge-img" decoding="async" height="44" loading="lazy" src="img/app-store-badge.svg" width="132"/>
+</a>
+</div>
+<p class="footer-contact">Email: <a href="mailto:support@guardiansofpurity.com">support@guardiansofpurity.com</a></p>
+<p class="footer-copy">© 2026 Guardians of Purity</p>
+</footer>
+</div>
+<script src="js/v2-ui.js?v=20261231-glass2"><\/script>
 </body>
 </html>

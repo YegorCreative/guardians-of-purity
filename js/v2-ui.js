@@ -1,30 +1,114 @@
-/* Guardians of Purity v2 UI Helpers */
+/* Guardians of Purity — Liquid Glass Sidebar, Drawer & UI Helpers */
 (function () {
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
-    // 1. Mobile/Tablet Hamburger Navigation
-    var navbar = document.getElementById("main-nav");
+    // 1. Apple-style Liquid Glass Sidebar Drawer (<1024px) with focus trap, Esc & scroll lock
+    var sidebar = document.getElementById("gop-sidebar");
     var toggle = document.getElementById("nav-toggle");
-    var menu = document.getElementById("primary-nav-menu");
-    if (navbar && toggle && menu) {
+    var closeBtn = document.getElementById("gop-drawer-close");
+    var backdrop = document.getElementById("gop-drawer-backdrop");
+    var mqDesktop = window.matchMedia("(min-width: 1024px)");
+
+    function getFocusable(container) {
+      if (!container) return [];
+      return Array.prototype.slice.call(
+        container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter(function (el) {
+        return el.offsetParent !== null;
+      });
+    }
+
+    function syncAria() {
+      if (!sidebar) return;
+      var isDesktop = mqDesktop.matches;
+      var isOpen = sidebar.classList.contains("is-open");
+      if (isDesktop) {
+        sidebar.removeAttribute("aria-hidden");
+        sidebar.removeAttribute("aria-modal");
+        sidebar.removeAttribute("role");
+        document.body.classList.remove("drawer-open");
+        if (backdrop) backdrop.classList.remove("is-open");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      } else {
+        sidebar.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        if (isOpen) {
+          sidebar.setAttribute("role", "dialog");
+          sidebar.setAttribute("aria-modal", "true");
+        } else {
+          sidebar.removeAttribute("role");
+          sidebar.removeAttribute("aria-modal");
+        }
+      }
+    }
+
+    function openDrawer() {
+      if (!sidebar || mqDesktop.matches) return;
+      sidebar.classList.add("is-open");
+      if (backdrop) backdrop.classList.add("is-open");
+      document.body.classList.add("drawer-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "true");
+      syncAria();
+      var focusables = getFocusable(sidebar);
+      if (focusables.length) focusables[0].focus();
+    }
+
+    function closeDrawer(returnFocus) {
+      if (!sidebar) return;
+      var wasOpen = sidebar.classList.contains("is-open");
+      sidebar.classList.remove("is-open");
+      if (backdrop) backdrop.classList.remove("is-open");
+      document.body.classList.remove("drawer-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      syncAria();
+      if (returnFocus && wasOpen && toggle) toggle.focus();
+    }
+
+    if (sidebar && toggle) {
       toggle.addEventListener("click", function () {
-        var open = navbar.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (sidebar.classList.contains("is-open")) closeDrawer(true);
+        else openDrawer();
+      });
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          closeDrawer(true);
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", function () {
+          closeDrawer(true);
+        });
+      }
+      sidebar.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (!mqDesktop.matches) closeDrawer(false);
+        });
       });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && navbar.classList.contains("is-open")) {
-          navbar.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.focus();
+        if (!sidebar.classList.contains("is-open") || mqDesktop.matches) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeDrawer(true);
+          return;
+        }
+        if (e.key === "Tab") {
+          var focusables = getFocusable(sidebar);
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       });
-      document.addEventListener("click", function (e) {
-        if (navbar.classList.contains("is-open") && !navbar.contains(e.target)) {
-          navbar.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
-        }
-      });
+      if (mqDesktop.addEventListener) {
+        mqDesktop.addEventListener("change", syncAria);
+      }
+      syncAria();
     }
 
     // 2. Track last visited chapter & power "Continue" button on Journey
