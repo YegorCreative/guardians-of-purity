@@ -1,0 +1,1336 @@
+/* Guardians of Purity v2 Theme — Clean White, Soft Purple-to-Blue Gradient & Subtle Liquid Glass */
+:root {
+  --gop-bg: #F8FAFA;
+  --gop-surface: #FFFFFF;
+  --gop-surface-soft: #F3F5FB;
+  --gop-border: rgba(15, 23, 42, 0.08);
+  --gop-text: #1E293B;
+  --gop-text-muted: #475569;
+  --gop-purple: #8E6BC4;
+  --gop-blue: #4A7FD6;
+  --gop-purple-deep: #6846A3;
+  --gop-blue-deep: #2F5EB5;
+  --gop-gradient: linear-gradient(135deg, #8E6BC4 0%, #4A7FD6 100%);
+  --gop-gradient-text-safe: linear-gradient(135deg, #6846A3 0%, #2F5EB5 100%);
+  --gop-glass-bg: rgba(255, 255, 255, 0.78);
+  --gop-glass-border: rgba(255, 255, 255, 0.68);
+  --gop-shadow-card: 0 6px 24px rgba(74, 127, 214, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --gop-shadow-glass: 0 10px 30px rgba(74, 127, 214, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  /* Override legacy CSS variables */
+  --color-bg-light: #F8FAFA;
+  --color-text-dark: #1E293B;
+  --color-text-dark-neutral: #475569;
+  --color-primary-blue: #6846A3;
+  --color-primary-blue-hover: #2F5EB5;
+  --color-accent-green: #5B4B9E;
+  --color-gradient-blue-start: #6846A3;
+  --color-gradient-blue-end: #2F5EB5;
+}
+
+html, body {
+  background-color: var(--gop-bg) !important;
+  color: var(--gop-text) !important;
+  overflow-x: clip;
+}
+
+/* ── Sticky Compact Liquid Glass Header ─────────────────────────────────── */
+.separated_block.first {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  padding: 10px 16px !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+.header {
+  padding: 0 !important;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.navbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  width: 100% !important;
+  padding: 8px 16px !important;
+  min-height: 58px !important;
+  background: var(--gop-glass-bg) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid var(--gop-glass-border) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--gop-shadow-glass) !important;
+}
+
+.logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+  text-decoration: none !important;
+}
+
+.logo-img {
+  height: 36px !important;
+  width: 36px !important;
+  border-radius: 9px !important;
+  object-fit: cover !important;
+  box-shadow: 0 2px 8px rgba(74, 127, 214, 0.2);
+}
+
+.logo-brand-text {
+  font-family: var(--font-heading, "Montserrat", sans-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--gop-text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.tvnav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.tvnav__item {
+  flex-direction: row !important;
+  gap: 6px !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  color: #334155 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+}
+
+.tvnav__item:hover {
+  background: rgba(142, 107, 196, 0.12) !important;
+  color: var(--gop-purple-deep) !important;
+}
+
+.tvnav__item.is-active,
+.tvnav__item.active,
+.tvnav__item[aria-current="page"] {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(74, 127, 214, 0.28) !important;
+}
+
+.tvnav__icon {
+  margin: 0 !important;
+  display: inline-flex !important;
+}
+
+.tvnav__icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.tvnav__label {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: inherit !important;
+}
+
+/* Mobile & Tablet Hamburger Menu */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--gop-border);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--gop-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  background: rgba(142, 107, 196, 0.12);
+  outline: 2px solid var(--gop-purple-deep);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    border-radius: 22px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .nav-toggle {
+    display: inline-flex !important;
+  }
+
+  .tvnav {
+    display: none !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    padding: 10px 4px 4px !important;
+    margin-top: 8px !important;
+    border-top: 1px solid var(--gop-border) !important;
+  }
+
+  .navbar.is-open .tvnav {
+    display: flex !important;
+  }
+
+  .tvnav__item {
+    justify-content: flex-start !important;
+    padding: 11px 14px !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+  }
+}
+
+/* ── Global Typography, Buttons, Cards & Contrast ───────────────────────── */
+h1, h2, h3, h4, .section-title, .cta-title {
+  color: var(--gop-text);
+}
+
+.section-title {
+  color: #1E293B !important;
+}
+
+a {
+  color: #3B499F;
+}
+
+.main_button,
+.journey-btn.primary,
+.journey-btn.btn-primary,
+.ct-form__submit,
+.praise-submit-btn,
+button.main_button {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 18px rgba(74, 127, 214, 0.25) !important;
+  font-weight: 600 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+
+.main_button:hover,
+.journey-btn.primary:hover,
+.journey-btn.btn-primary:hover,
+.ct-form__submit:hover,
+.praise-submit-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 10px 24px rgba(74, 127, 214, 0.34) !important;
+  filter: brightness(1.04) !important;
+  color: #ffffff !important;
+}
+
+.journey-btn.secondary,
+.journey-btn.btn-secondary {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--gop-purple-deep) !important;
+  border: 1.5px solid rgba(104, 70, 163, 0.35) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.journey-btn.secondary:hover,
+.journey-btn.btn-secondary:hover {
+  background: #F3EFFB !important;
+  border-color: var(--gop-purple-deep) !important;
+}
+
+/* Badges & Pills */
+.fq-badge,
+.sp-badge,
+.pp-badge,
+.ct-badge {
+  background: rgba(142, 107, 196, 0.14) !important;
+  color: #54378A !important;
+  border: 1px solid rgba(142, 107, 196, 0.25) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Gradient Page Hero Banners (About, FAQ, Support, Privacy, Terms, Resources) */
+.about-hero,
+.fq-hero,
+.sp-hero,
+.pp-hero,
+.resources-hero {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #ffffff !important;
+  border-radius: 24px !important;
+  box-shadow: var(--gop-shadow-card) !important;
+}
+
+.about-hero h1, .about-hero p,
+.fq-hero h1, .fq-hero p,
+.sp-hero h1, .sp-hero p,
+.pp-hero h1, .pp-hero p,
+.resources-hero h1, .resources-hero p {
+  color: #ffffff !important;
+}
+
+.fq-hero .fq-badge,
+.sp-hero .sp-badge,
+.pp-hero .pp-badge {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ── Homepage Hero Fix (Zero Clipping at 375, 768, 1440) ────────────────── */
+.parallax__header {
+  overflow: hidden !important;
+  border-radius: 24px !important;
+}
+
+.parallax__title {
+  font-size: clamp(2.1rem, 7.2vw, 5.2rem) !important;
+  line-height: 1.08 !important;
+  max-width: 92% !important;
+  margin: 0 auto !important;
+  padding: 0 12px !important;
+  text-align: center !important;
+  word-break: break-word !important;
+  color: #ffffff !important;
+  text-shadow: 0 4px 24px rgba(15, 23, 42, 0.55) !important;
+}
+
+.parallax__layers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 30, 56, 0.32) 0%, rgba(24, 30, 56, 0.48) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.parallax__layer-title {
+  z-index: 3 !important;
+}
+
+/* Homepage Hero Copy Card & Topics Contrast */
+.hero-overlay,
+.hero-section-card {
+  background: linear-gradient(135deg, rgba(46, 36, 84, 0.88) 0%, rgba(30, 58, 108, 0.9) 100%) !important;
+}
+
+.hero-subtitle,
+.hero-helping {
+  color: #ffffff !important;
+}
+
+.topics-link,
+.featured-link,
+.sp-inline-link,
+.about-section .scripture-ref,
+.story-paragraph.emphasis,
+.reflection-label {
+  color: #4A3580 !important;
+  font-weight: 600 !important;
+}
+
+.topics-link:hover,
+.featured-link:hover {
+  color: #2F5EB5 !important;
+  text-decoration: underline !important;
+}
+
+/* Homepage CTA Card */
+.cta {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #ffffff !important;
+  border-radius: 24px !important;
+  padding: 48px 24px !important;
+  box-shadow: var(--gop-shadow-card) !important;
+}
+
+.cta .cta-title,
+.cta p {
+  color: #ffffff !important;
+}
+
+.cta .main_button {
+  background: #ffffff !important;
+  color: #4A3580 !important;
+}
+
+/* App Store Banner & Badge */
+.app-store-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.app-store-badge-link {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.app-store-badge-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.app-store-badge-img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.app-promo-section {
+  background: #ffffff;
+  border: 1px solid var(--gop-border);
+  border-radius: 24px;
+  padding: 36px 28px;
+  box-shadow: var(--gop-shadow-card);
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.app-promo-section__copy {
+  flex: 1 1 320px;
+  text-align: left;
+}
+
+.app-promo-section__copy h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  color: var(--gop-text);
+}
+
+.app-promo-section__copy p {
+  margin: 0;
+  color: var(--gop-text-muted);
+}
+
+.app-promo-section__action {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-promo-section__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(74, 127, 214, 0.22);
+}
+
+/* ── Resources Page: Fix Clipped Category Cards & Lighten Dark Section ──── */
+.resource-categories .thirty_one_day_card_wrapper_main {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 960px) {
+  .resource-categories .thirty_one_day_card_wrapper_main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .resource-categories .thirty_one_day_card_wrapper_main {
+    grid-template-columns: 1fr !important;
+    padding: 0 4px !important;
+  }
+}
+
+.resource-categories .thirty_one_day_card_wrapper {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid var(--gop-border) !important;
+  box-shadow: var(--gop-shadow-card) !important;
+  text-decoration: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.resource-categories .thirty_one_day_card_block {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 160px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.resource-categories .thirty_one_day_card_title {
+  font-size: 1.05rem !important;
+  line-height: 1.35 !important;
+  color: var(--gop-text) !important;
+  padding: 12px 16px 4px !important;
+  margin: 0 !important;
+}
+
+.resource-categories .thirty_one_day_card_content3 {
+  font-size: 0.9rem !important;
+  color: var(--gop-text-muted) !important;
+  padding: 0 16px 16px !important;
+}
+
+/* Lighten Resources Interactive Tools & Recommended Reading */
+.interactive-tools-section,
+.tools-section,
+.recommended-reading,
+.reading-section,
+.emergency-section,
+.emergency-help-section {
+  background: #F4F6FB !important;
+  color: var(--gop-text) !important;
+  border-radius: 24px !important;
+  border: 1px solid var(--gop-border) !important;
+}
+
+.interactive-tools-section h2,
+.interactive-tools-section h3,
+.interactive-tools-section h4,
+.recommended-reading h2,
+.recommended-reading h3,
+.reading-section h2,
+.reading-section h3 {
+  color: var(--gop-text) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--gop-text) !important;
+}
+
+.interactive-tools-section p,
+.recommended-reading p,
+.reading-section p,
+.tool-card-header p,
+.tool-header p,
+.tool-subtitle,
+.tool-desc {
+  color: var(--gop-text-muted) !important;
+}
+
+.tool-card,
+.reading-card,
+.book-card,
+.progress-overview,
+.quick-jump-item,
+.tool-nav-card,
+.stat-card,
+.trigger-item,
+.emergency-card {
+  background: #ffffff !important;
+  color: var(--gop-text) !important;
+  border: 1px solid var(--gop-border) !important;
+  box-shadow: var(--gop-shadow-card) !important;
+}
+
+.emergency-card h3,
+.emergency-card p {
+  color: var(--gop-text) !important;
+}
+
+.emergency-button {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+.tool-card-header,
+.tool-header {
+  gap: 12px !important;
+  padding: 18px 16px !important;
+}
+
+@media (max-width: 640px) {
+  .tool-card-header,
+  .tool-header {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+  }
+  .tool-card-header p,
+  .tool-header p {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+.scripture-card-front,
+.scripture-card-back {
+  background: #ffffff !important;
+  color: var(--gop-text) !important;
+  border: 1px solid var(--gop-border) !important;
+  box-shadow: var(--gop-shadow-card) !important;
+}
+
+.scripture-card-back {
+  background: #F3EFFB !important;
+}
+
+.scripture-text,
+.scripture-situation,
+.scripture-reference {
+  color: var(--gop-text) !important;
+}
+
+.scripture-category {
+  color: var(--gop-purple-deep) !important;
+}
+
+/* ── Prayer Page Lightening & High Contrast ─────────────────────────────── */
+.prayer-hero-card,
+.prayer-intro-card,
+.prayer-card-dark,
+.prayer-banner-card {
+  background: #ffffff !important;
+  color: var(--gop-text) !important;
+  border: 1px solid var(--gop-border) !important;
+  box-shadow: var(--gop-shadow-card) !important;
+}
+
+.prayer-intro-card h2,
+.prayer-intro-card p,
+.prayer-hero-card h2,
+.prayer-hero-card p {
+  color: var(--gop-text) !important;
+}
+
+.why-prayer-card,
+.intro-section-blue {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #ffffff !important;
+}
+
+.why-prayer-card p,
+.why-prayer-card h2,
+.intro-paragraph {
+  color: #ffffff !important;
+}
+
+.monthly_prayer_guide_week_item.active {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #ffffff !important;
+}
+
+.monthly_prayer_guide_week_item.active .week-theme {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.prayer-body-label,
+.journey-reassurance-text {
+  color: #475569 !important;
+}
+
+/* ── Chapter Pages: High Contrast Header & Clean Reading Cards ──────────── */
+.chapterOne-hero,
+.chapter-hero {
+  background: linear-gradient(135deg, #F3EFFB 0%, #EDF3FC 100%) !important;
+  border: 1px solid rgba(104, 70, 163, 0.14) !important;
+  border-radius: 24px !important;
+}
+
+.chapterOne-hero-content,
+.chapterOne-hero-card {
+  background: #ffffff !important;
+  border: 1px solid var(--gop-border) !important;
+  box-shadow: var(--gop-shadow-card) !important;
+}
+
+.chapterOne-title,
+.chapterOne-hero h1,
+.chapterOne-quote,
+.chapterOne-subtitle,
+.chapterOne-meta,
+.chapter-progress-indicator {
+  color: #1E293B !important;
+  text-shadow: none !important;
+}
+
+.chapterOne-verse-box {
+  background: #F6F4FC !important;
+  border-left: 4px solid var(--gop-purple-deep) !important;
+  color: #1E293B !important;
+}
+
+.chapterOne-verse,
+.chapterOne-verseRef {
+  color: #1E293B !important;
+}
+
+/* ── Contacts Page: Clean Photo Card Replacing 3D Keyboard ──────────────── */
+.contact-hero-photo {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--gop-shadow-card);
+  border: 1px solid var(--gop-border);
+  background: #ffffff;
+  margin: 0 auto;
+}
+
+.contact-hero-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.form-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.form-error-msg {
+  color: #B91C1C;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* ── Clean, Bright Footer ───────────────────────────────────────────────── */
+.footer {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F4FB 100%) !important;
+  color: var(--gop-text) !important;
+  border-top: 1px solid var(--gop-border) !important;
+  border-radius: 24px 24px 0 0 !important;
+  box-shadow: 0 -4px 24px rgba(74, 127, 214, 0.05) !important;
+  padding: 48px 24px 36px !important;
+}
+
+.footer-nav__heading {
+  color: var(--gop-purple-deep) !important;
+  font-weight: 700 !important;
+}
+
+.footer-link {
+  color: #334155 !important;
+  text-shadow: none !important;
+}
+
+.footer-link:hover {
+  color: var(--gop-purple-deep) !important;
+  text-decoration: underline !important;
+}
+
+.footer-app-badge {
+  margin: 8px auto 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-contact,
+.footer-contact a,
+.footer-copy {
+  color: #475569 !important;
+  text-shadow: none !important;
+}
+
+.footer-contact a {
+  color: #3B499F !important;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ── Floating Back-to-Top Button (Subtle Glass, Safe Position) ──────────── */
+#backToTop,
+.back-to-top,
+.scroll-top-btn {
+  background: rgba(104, 70, 163, 0.88) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  right: 14px !important;
+  bottom: 18px !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 20px rgba(74, 127, 214, 0.28) !important;
+}
+
+/* ── Terms & 404 Page Helpers ───────────────────────────────────────────── */
+.legal-card {
+  background: #ffffff;
+  border: 1px solid var(--gop-border);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--gop-shadow-card);
+}
+
+.legal-card h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+  color: var(--gop-text);
+}
+
+.legal-card p,
+.legal-card li {
+  color: var(--gop-text-muted);
+  line-height: 1.7;
+}
+
+/* Prayer Page Intro Card — Bright Clean White */
+.separated_block.gradient-section .gradient_cards_wrapper,
+.gradient_cards_wrapper {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 1px solid rgba(104, 70, 163, 0.16) !important;
+  box-shadow: 0 8px 28px rgba(74, 127, 214, 0.08) !important;
+}
+.gradient_cards_wrapper::before,
+.gradient_cards_wrapper::after,
+.hero-border-blue {
+  display: none !important;
+}
+.gradient_cards_wrapper h1,
+.gradient_cards_wrapper h2,
+.gradient_cards_wrapper h3 {
+  color: #1E293B !important;
+  -webkit-text-fill-color: #1E293B !important;
+}
+.gradient_cards_wrapper p,
+.gradient_cards_wrapper blockquote,
+.gradient_cards_wrapper span {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+.gradient_cards_wrapper * { color: #334155 !important; -webkit-text-fill-color: #334155 !important; opacity: 1 !important; }
+.gradient_cards_wrapper h1 { color: #1E293B !important; -webkit-text-fill-color: #1E293B !important; }
+
+/* ── Bright, readable sections ─────────────────────────────────────────── */
+.about-hero,
+.fq-hero,
+.sp-hero,
+.pp-hero,
+.resources-hero,
+[class~="ct-cta-wrapper"],
+.fq-cta-wrapper,
+.sp-cta-wrapper,
+.pp-cta-wrapper,
+section.cta,
+.mast-hero-panel,
+.info-panel-wrapper,
+.scripture-core,
+.real-issue__statement,
+.shame-truth__jesus,
+.step-card--featured,
+.mast-conclusion-wrapper,
+.mast-cta,
+.stories-hero-panel,
+.stories-cta,
+.journey-focus-card,
+.purity_challenge_intro_block,
+.emergency-support,
+#interactive-tools,
+.prayer-card-verse,
+.why-prayer-card,
+.intro-section-blue {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F3FD 55%, #F0F5FD 100%) !important;
+  color: #1E293B !important;
+  border: 1px solid rgba(104, 70, 163, 0.16) !important;
+  border-top: 4px solid #8E6BC4 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 28px rgba(74, 127, 214, 0.08) !important;
+}
+.mast-hero-panel::before,
+.mast-hero-panel::after,
+.mast-cta::before,
+.mast-cta::after,
+.stories-hero-panel::before,
+.stories-hero-panel::after,
+.stories-cta::before,
+.stories-cta::after,
+#interactive-tools::before,
+#interactive-tools::after,
+.emergency-support::before,
+.emergency-support::after,
+.scripture-core::before,
+.scripture-core::after,
+.about-hero::before,
+.about-hero::after,
+.fq-hero::before,
+.fq-hero::after,
+.sp-hero::before,
+.sp-hero::after,
+.pp-hero::before,
+.pp-hero::after,
+.resources-hero::before,
+.resources-hero::after { display: none !important; }
+
+.sp-hero__glow, [class$="-hero__glow"] { display: none !important; }
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(*):not(:is(a, button, input, textarea, select, option, .form-honeypot)):not(:is(a, button) *) {
+  color: #1E293B !important;
+  -webkit-text-fill-color: #1E293B !important;
+  text-shadow: none !important;
+  background-image: none !important;
+  filter: none !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(div, section, li, p, span, blockquote, figure, figcaption, cite, h1, h2, h3, h4, nav, ul, ol, strong, em, a, button):not(.form-honeypot):not([hidden]) {
+  opacity: 1 !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(p, .tools-redux-lede, .tool-index-sub, .tracker-pulse-hint, .tracker-pulse-cap) {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(h1, h2, h3, h4) {
+  color: #1E293B !important;
+  -webkit-text-fill-color: #1E293B !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(.pp-badge, .fq-badge, .sp-badge, .fq-hero__badge, .sp-hero__badge, .pp-hero__badge, .resources-hero__badge, .scripture-core__eyebrow, .tools-redux-eyebrow, .journey-focus-card__label) {
+  display: inline-block;
+  background: #EEE8F8 !important;
+  color: #54378A !important;
+  -webkit-text-fill-color: #54378A !important;
+  border-color: rgba(104, 70, 163, .18) !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(em, cite, .step-card__num, .scripture-core-text em) {
+  color: #54378A !important;
+  -webkit-text-fill-color: #54378A !important;
+}
+
+/* Links and buttons within light cards */
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) a:not([class*="btn"]):not([class*="button"]):not(.mast-cta-secondary):not(.app-store-badge-link),
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) a:not([class*="btn"]):not([class*="button"]):not(.mast-cta-secondary):not(.app-store-badge-link) * {
+  color: #54378A !important;
+  -webkit-text-fill-color: #54378A !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(.main_button, [class*="-cta-btn--primary"], .emergency-button),
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(.main_button, [class*="-cta-btn--primary"], .emergency-button) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is(.main_button, [class*="-cta-btn--primary"], .emergency-button) {
+  background: var(--gop-gradient-text-safe) !important;
+  border: 1px solid transparent !important;
+  text-shadow: none !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is([class*="-cta-btn--secondary"], .mast-cta-secondary, .emergency-contact-btn),
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is([class*="-cta-btn--secondary"], .mast-cta-secondary, .emergency-contact-btn) * {
+  color: #54378A !important;
+  -webkit-text-fill-color: #54378A !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) :is([class*="-cta-btn--secondary"], .mast-cta-secondary, .emergency-contact-btn) {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(104, 70, 163, .4) !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) input:not(.form-honeypot):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) textarea,
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) select {
+  background-color: #FFFFFF !important;
+  color: #1E293B !important;
+  -webkit-text-fill-color: #1E293B !important;
+  border: 1px solid #A5A1B8 !important;
+  color-scheme: light;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) input::placeholder,
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) textarea::placeholder {
+  color: #526077 !important;
+  -webkit-text-fill-color: #526077 !important;
+  opacity: 1 !important;
+}
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) .form-honeypot {
+  opacity: 0 !important;
+}
+
+/* Homepage: light introduction card */
+#hero.hero {
+  background:
+    linear-gradient(90deg, #8E6BC4, #4A7FD6) top / 100% 5px no-repeat,
+    linear-gradient(135deg, #FFFFFF 0%, #F7F3FD 55%, #F0F5FD 100%) !important;
+  color: #1E293B !important;
+  border: 1px solid rgba(104, 70, 163, .16) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 28px rgba(74, 127, 214, .09) !important;
+  overflow: hidden;
+}
+.hero-overlay {
+  background: none !important;
+  display: none !important;
+}
+.hero-section-card {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+}
+#hero .hero-content,
+#hero .hero-subtitle,
+#hero .hero-subtitle *,
+.hero-subtitle {
+  color: #1E293B !important;
+  -webkit-text-fill-color: #1E293B !important;
+  text-shadow: none !important;
+}
+#hero .hero-helping,
+#hero .hero-helping *,
+.hero-helping {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+#hero .hero-subtitle {
+  padding-bottom: 20px;
+  background: linear-gradient(90deg, #8E6BC4, #4A7FD6) bottom left / 72px 4px no-repeat !important;
+}
+
+/* Photo heroes: localized top scrim, otherwise bright */
+.mast-parallax, .stories-parallax {
+  background: linear-gradient(135deg, #EDF3FC, #F3EFFB) !important;
+}
+.parallax__layers::after {
+  background: linear-gradient(180deg,
+    rgba(20, 25, 45, .62) 0%,
+    rgba(20, 25, 45, .54) 28%,
+    rgba(20, 25, 45, .25) 50%,
+    rgba(20, 25, 45, 0) 75%) !important;
+}
+.parallax__fade, .parallax__black-line-overflow {
+  display: none !important;
+}
+.parallax__title,
+.parallax__layer-title :is(h1, h2, h3, p, span) {
+  text-shadow: 0 1px 2px rgba(10, 15, 30, .95),
+    0 2px 6px rgba(10, 15, 30, .8),
+    0 4px 20px rgba(10, 15, 30, .65) !important;
+}
+#hero p, #hero h1 { opacity: 1; }
+
+/* Resources tools */
+#interactive-tools :is(.tool-card, .tool-index-card, .tracker-pulse, .emergency-step, .emergency-contacts),
+.emergency-support .emergency-card {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 1px solid rgba(104, 70, 163, .18) !important;
+  box-shadow: 0 4px 16px rgba(74, 127, 214, .06) !important;
+}
+#interactive-tools :is(.tool-card, .tool-index-card, .tracker-pulse, .emergency-step)::before,
+#interactive-tools :is(.tool-card, .tool-index-card, .tracker-pulse, .emergency-step)::after {
+  display: none !important;
+}
+#interactive-tools :is(.tool-index-icon, .download-icon, .step-number, .emergency-prayer, .emergency-verse, .activity-item, .remember-section, .tracker-pulse-cta),
+.emergency-support .emergency-icon,
+:is(.mast-ring-inner, .stories-ring-inner),
+.mast-hero-panel :is([class*="ring"]),
+.stories-hero-panel :is([class*="ring"]) {
+  background: #F0ECFA !important;
+  color: #54378A !important;
+}
+#interactive-tools :is(i, svg),
+.emergency-support .emergency-icon * {
+  color: #54378A !important;
+  -webkit-text-fill-color: #54378A !important;
+}
+#interactive-tools :is(.emergency-button) :is(i, svg),
+.emergency-support :is(.emergency-button) :is(i, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+#interactive-tools button:not(.tool-index-card):not(.tracker-pulse):not(.main_button) {
+  background: #EEE8F8 !important;
+  color: #4A3580 !important;
+  -webkit-text-fill-color: #4A3580 !important;
+  border-color: rgba(104, 70, 163, .3) !important;
+}
+#interactive-tools button:not(.tool-index-card):not(.tracker-pulse):not(.main_button) *,
+#interactive-tools :is(.tool-index-card, .tracker-pulse) * {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  background-image: none !important;
+}
+#interactive-tools :is(.tool-index-icon, .tool-index-icon *, .tool-index-arrow, .tracker-pulse-num) {
+  color: #54378A !important;
+  -webkit-text-fill-color: #54378A !important;
+}
+.step-card--featured .step-card__icon {
+  background: #EEE8F8 !important;
+}
+
+/* Recommended reading */
+#recommended-reading {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F3FD 55%, #F0F5FD 100%) !important;
+  color: #1E293B !important;
+}
+#recommended-reading :is(h2, h3, h4, .reading-title) {
+  color: #1E293B !important;
+  -webkit-text-fill-color: #1E293B !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+#recommended-reading .reading-item {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(104, 70, 163, .18) !important;
+  color: #1E293B !important;
+  overflow: hidden;
+}
+#recommended-reading .reading-item::before,
+#recommended-reading .reading-item::after {
+  display: none !important;
+}
+#recommended-reading .reading-category {
+  background: #EEE8F8 !important;
+  color: #54378A !important;
+  -webkit-text-fill-color: #54378A !important;
+}
+#recommended-reading .reading-excerpt {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+#recommended-reading .reading-cta {
+  color: #2F5EB5 !important;
+  -webkit-text-fill-color: #2F5EB5 !important;
+}
+
+/* Small contrast corrections */
+.scripture-ref { color: #2F5EB5 !important; -webkit-text-fill-color: #2F5EB5 !important; }
+.timeline-year { background: var(--gop-gradient-text-safe) !important; }
+.chapter23-accent-orange { color: #9A3412 !important; -webkit-text-fill-color: #9A3412 !important; }
+.ct-form__required { color: #B91C1C !important; -webkit-text-fill-color: #B91C1C !important; }
+.journey-kicker, .journey-metric__label, .chapter-section-subtitle {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+.chapter-section-title, .chapterOne-teaching-title, .chapterOne-parable-title, .chapterOne-export-title {
+  background-image: var(--gop-gradient-text-safe) !important;
+}
+.chapter-number, .start-card__number {
+  background: var(--gop-gradient-text-safe) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.mast-section-intro, .mast-section .section-note {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  opacity: 1 !important;
+}
+
+:is(.about-hero, .fq-hero, .sp-hero, .pp-hero, .resources-hero, [class~="ct-cta-wrapper"], .fq-cta-wrapper, .sp-cta-wrapper, .pp-cta-wrapper, section.cta, .mast-hero-panel, .info-panel-wrapper, .scripture-core, .real-issue__statement, .shame-truth__jesus, .step-card--featured, .mast-conclusion-wrapper, .mast-cta, .stories-hero-panel, .stories-cta, .journey-focus-card, .purity_challenge_intro_block, .emergency-support, #interactive-tools, .prayer-card-verse, .why-prayer-card, .intro-section-blue) {
+  background:
+    linear-gradient(90deg, #8E6BC4 0%, #4A7FD6 100%) top / 100% 5px no-repeat,
+    linear-gradient(135deg, #FFFFFF 0%, #F7F3FD 55%, #F0F5FD 100%) !important;
+  border-top: 1px solid rgba(104, 70, 163, .16) !important;
+}
+
+#hero .hero-content .main_button,
+#hero .hero-content .main_button * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.parallax__header .parallax__title {
+  padding-top: 20px !important;
+}
+
+/* Remaining resource tool panels and controls */
+#interactive-tools :is(.tool-toggle, .phase-icon) {
+ background: #EEE8F8 !important;
+ color: #54378A !important;
+ -webkit-text-fill-color: #54378A !important;
+ border-color: rgba(104,70,163,.18) !important;
+}
+#interactive-tools :is(.tool-body, .roadmap-phase, .prayer-tabs, .prayer-template,
+ .prayer-prompts, .quick-prayers, .quick-prayer-item, .tracker-section,
+ .scripture-filters, .guide-tabs, .guide-section, .question-category) {
+ background: #F7F6FC !important;
+ color: #1E293B !important;
+ border-color: rgba(104,70,163,.16) !important;
+ backdrop-filter: none !important;
+ -webkit-backdrop-filter: none !important;
+}
+#interactive-tools :is(.roadmap-phase, .quick-prayer-item, .stat-card) {
+ background: #FFFFFF !important;
+}
+#interactive-tools :is(.prayer-tab, .scripture-filter, .guide-tab).active {
+ background: var(--gop-gradient-text-safe) !important;
+ color: #FFFFFF !important;
+ -webkit-text-fill-color: #FFFFFF !important;
+}
+#interactive-tools .milestone-badges .badge {
+ background: #EEE8F8 !important;
+ color: #54378A !important;
+ -webkit-text-fill-color: #54378A !important;
+ border-color: rgba(104,70,163,.18) !important;
+}
+#interactive-tools input:is([type="checkbox"], [type="radio"], [type="range"]) {
+ accent-color: #6846A3;
+}
+.emergency-support .emergency-icon i,
+.emergency-support .emergency-icon i::before,
+#interactive-tools :is(.download-icon, .phase-icon, .tool-toggle) i::before {
+ color: #54378A !important;
+ -webkit-text-fill-color: #54378A !important;
+ background: none !important;
+ text-shadow: none !important;
+}
+
+/* Keep photo headlines within their images */
+.parallax__layer-title :is(h1, h2, .bigger, .mast-parallax-copy, .stories-parallax-copy) {
+ max-width: 100%;
+ box-sizing: border-box;
+}
+.parallax__layer-title :is(h1, h2, .bigger) {
+ white-space: normal !important;
+ overflow-wrap: anywhere !important;
+}
+@media (max-width: 640px) {
+ .stories-parallax-copy {
+   width: 100% !important;
+   max-width: 100% !important;
+   min-width: 0 !important;
+   text-align: center !important;
+ }
+ .stories-parallax-title,
+ .stories-parallax-title * {
+   font-size: clamp(2rem, 9.2vw, 3.2rem) !important;
+   line-height: 1.15 !important;
+   white-space: normal !important;
+   max-width: 100% !important;
+   letter-spacing: normal !important;
+ }
+}
+
+/* Additional contrast corrections */
+:is(.chapterOne-action-box, .chapterOne-reflect-box, .reflection-timer-module) h3,
+.chapterOne-summary-title {
+ background-image: var(--gop-gradient-text-safe) !important;
+}
+.chapterOne-moral-box strong,
+.fq-item__answer a,
+.verse-label {
+ color: #2F5EB5 !important;
+ -webkit-text-fill-color: #2F5EB5 !important;
+}
+:is(.reflection-timer-btn, .chapterOne-export-button, .chapter-nav-btn) {
+ background: var(--gop-gradient-text-safe) !important;
+ color: #FFFFFF !important;
+ -webkit-text-fill-color: #FFFFFF !important;
+ opacity: 1 !important;
+}
+:is(.shame-card__label, .compass-tag--neg, .myth-item__tag--myth) {
+ color: #475569 !important;
+ -webkit-text-fill-color: #475569 !important;
+}
+.compass-arrow--neg {
+ color: #475569 !important;
+ -webkit-text-fill-color: #475569 !important;
+}
+.myth-item__index {
+ color: #54378A !important;
+ -webkit-text-fill-color: #54378A !important;
+}
+
+@media (max-width: 640px) {
+ .prayer-cards-grid {
+   grid-template-columns: minmax(0, 1fr) !important;
+ }
+ .prayer-cards-grid, .prayer-card {
+   min-width: 0 !important;
+   max-width: 100% !important;
+   box-sizing: border-box !important;
+   overflow-wrap: anywhere;
+ }
+ .chapterOne-teaching-container > * {
+   max-width: 100%;
+   min-width: 0;
+ }
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .premium-reveal {
+   opacity: 1 !important;
+   transform: none !important;
+   transition: none !important;
+ }
+}
+
+.submenu-button {
+ background: var(--gop-gradient-text-safe) !important;
+ color: #FFFFFF !important;
+ -webkit-text-fill-color: #FFFFFF !important;
+}
+.submenu-button .submenu-button-inner {
+ background: transparent !important;
+ color: #FFFFFF !important;
+ -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html body .emergency-support .emergency-card .emergency-icon {
+ background: var(--gop-gradient-text-safe) !important;
+}
+html body .emergency-support .emergency-card .emergency-icon i,
+html body .emergency-support .emergency-card .emergency-icon i::before {
+ color: #FFFFFF !important;
+ -webkit-text-fill-color: #FFFFFF !important;
+ filter: none !important;
+}
+.our-values .value-item p {
+ color: #334155 !important;
+ -webkit-text-fill-color: #334155 !important;
+}
+:is(.start-here__subtitle, .journey-reassurance-text, .week-theme, .closing-reference,
+ .root-card__num, .muted-q, .shame-card__source, .testimonial-author) {
+ opacity: 1 !important;
+}
+:is(.journey-reassurance-text, .closing-reference, .muted-q, .shame-card__source) {
+ color: #334155 !important;
+ -webkit-text-fill-color: #334155 !important;
+}
+.starting-root, .root-card__num {
+ color: #2F5EB5 !important;
+ -webkit-text-fill-color: #2F5EB5 !important;
+}
+.monthly_prayer_guide_week_item.active .week-theme {
+ color: #FFFFFF !important;
+ -webkit-text-fill-color: #FFFFFF !important;
+ opacity: 1 !important;
+}
+
+#main .emergency-support .emergency-card div.emergency-icon,
+.emergency-support .emergency-card .emergency-icon.emergency-icon.emergency-icon.emergency-icon.emergency-icon {
+ background: #54378A !important;
+ background-color: #54378A !important;
+ background-image: none !important;
+ border: 1px solid #54378A !important;
+}
+#main .emergency-support .emergency-card .emergency-icon i,
+#main .emergency-support .emergency-card .emergency-icon i::before {
+ color: #FFFFFF !important;
+ -webkit-text-fill-color: #FFFFFF !important;
+ filter: none !important;
+}

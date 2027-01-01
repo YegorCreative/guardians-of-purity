@@ -2,18 +2,7 @@ try {
   // Testimonial carousel
   const testimonials = document.querySelectorAll(".testimonial");
 
-  // CTA form validation
-  const ctaForm = document.getElementById("cta-form");
-  const ctaEmail = document.getElementById("cta-email");
-  ctaForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (ctaEmail.value.trim() === "" || !ctaEmail.value.includes("@")) {
-      alert("Please enter a valid email address.");
-    } else {
-      alert("Thank you! Guide download link sent to " + ctaEmail.value);
-      ctaEmail.value = "";
-    }
-  });
+  // Home updates form uses FormSubmit with validation in js/v2-ui.js
 
   // Start index section 1 JS
 
@@ -261,9 +250,9 @@ document.addEventListener("DOMContentLoaded", () => {
 // Save and load journaling text
 document.addEventListener("DOMContentLoaded", () => {
   if (window.AppStorage && typeof window.AppStorage.bindTextareas === "function") {
-    window.AppStorage.bindTextareas('textarea[id]');
+    window.AppStorage.bindTextareas('.chapterOne-journal-box textarea[id]');
   } else {
-    document.querySelectorAll('textarea[id]').forEach((ta) => {
+    document.querySelectorAll('.chapterOne-journal-box textarea[id]').forEach((ta) => {
       const key = ta.id;
       const saved = localStorage.getItem(key);
       if (saved) ta.value = saved;

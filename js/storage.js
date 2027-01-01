@@ -139,7 +139,7 @@
   window.exportReflection = exportReflection;
 
   const autoBind = () => {
-    bindTextareas('textarea');
+    bindTextareas('.chapterOne-journal-box textarea');
     enhanceChapterJournalUi();
   };
   if (document.readyState === 'loading') {

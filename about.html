@@ -1,526 +1,394 @@
 <!DOCTYPE html>
+
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Us - Guardians of Purity</title>
-    <!-- Google Fonts: Updated Font Families -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&family=Raleway:wght@400;600&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- CSS Links -->
-    <link rel="stylesheet" href="CSS/styles.css" />
-    <link rel="stylesheet" href="CSS/page/about.css" />
-    <link rel="stylesheet" href="CSS/header.css" />
-    <link rel="stylesheet" href="CSS/footer.css" />
-    <link rel="stylesheet" href="CSS/styles-responsive.css" />
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  </head>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | Guardians of Purity</title>
+<!-- Google Fonts: Updated Font Families -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Open+Sans:wght@400;600&amp;family=Raleway:wght@400;600&amp;family=Playfair+Display:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- CSS Links -->
+<link href="CSS/styles.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/page/about.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/header.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/footer.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/styles-responsive.css?v=20261231" rel="stylesheet"/>
+<!-- Favicon -->
 
-  <body>
-    <a href="#main" class="skip-link">Skip to content</a>
-    <!-- Navbar -->
-    <a id="scrollToTopButton" role="button" tabindex="0" aria-label="Scroll to top" title="Scroll to top"
-      >&#x2191;</a
-    >
-    <div class="separated_block first">
-      <header class="header" role="banner">
-    <nav class="navbar" id="main-nav" role="navigation">
-      <a href="index.html" class="logo">
-        <img
-          src="./img/logo.png"
-          alt="Guardians of Purity Logo"
-          class="logo-img"
-          loading="eager"
-        />
-      </a>
-
-      <div class="tvnav" id="primary-nav-menu" aria-label="Primary">
-        <a href="index.html" class="tvnav__item" data-nav="home">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Home</span>
-        </a>
-
-        <a href="journey.html" class="tvnav__item" data-nav="journey">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 3 2 8l10 5 10-5-10-5zm0 8L2 6v4l10 5 10-5V6l-10 5zm0 6L2 12v4l10 5 10-5v-4l-10 5z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Journey</span>
-        </a>
-
-        <a href="resources.html" class="tvnav__item" data-nav="resources">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M6 3h11a2 2 0 0 1 2 2v15a1 1 0 0 1-1 1H7a3 3 0 0 0-3 3V5a2 2 0 0 1 2-2zm1 4v12h10V7H7z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Resources</span>
-        </a>
-
-        <a href="success-stories.html" class="tvnav__item" data-nav="success-stories">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Stories</span>
-        </a>
-
-        <a href="prayer.html" class="tvnav__item" data-nav="prayer">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Prayer</span>
-        </a>
-
-        <a href="contacts.html" class="tvnav__item" data-nav="contact">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Contact</span>
-        </a>
-
-        <a href="about.html" class="tvnav__item" data-nav="about">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">About</span>
-        </a>
-      </div>
-    </nav>
-  </header>
-    </div>
-
-    <main role="main" id="main">
-      <!-- About Hero Section -->
-      <section
-        class="about-hero flex-col items-center justify-center text-center flex-center"
-      >
-        <div class="container">
-          <h1 class="about-title">About Guardians of Purity</h1>
-          <p class="about-subtitle text-center">
+<meta content="Learn the mission and story behind Guardians of Purity — equipping individuals and families with biblical truth, prayer, and practical steps toward lasting freedom." name="description"/><meta content="app-id=6762563331" name="apple-itunes-app"/><meta content="#8E6BC4" name="theme-color"/><meta content="website" property="og:type"/><meta content="Guardians of Purity" property="og:site_name"/><meta content="About Us | Guardians of Purity" property="og:title"/><meta content="Learn the mission and story behind Guardians of Purity — equipping individuals and families with biblical truth, prayer, and practical steps toward lasting freedom." property="og:description"/><meta content="https://guardiansofpurity.com/about.html" property="og:url"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="About Us | Guardians of Purity" name="twitter:title"/><meta content="Learn the mission and story behind Guardians of Purity — equipping individuals and families with biblical truth, prayer, and practical steps toward lasting freedom." name="twitter:description"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" name="twitter:image"/><link href="https://guardiansofpurity.com/about.html" rel="canonical"/><link href="favicon.ico?v=20261231" rel="icon" sizes="any"/><link href="img/favicon-32x32.png?v=20261231" rel="icon" sizes="32x32" type="image/png"/><link href="img/apple-touch-icon.png?v=20261231" rel="apple-touch-icon" sizes="180x180"/><link href="CSS/v2-theme.css?v=20261231-2" rel="stylesheet"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- Navbar -->
+<a aria-label="Scroll to top" id="scrollToTopButton" role="button" tabindex="0" title="Scroll to top">↑</a>
+<div class="separated_block first">
+<header class="header" role="banner">
+<nav aria-label="Primary navigation" class="navbar" id="main-nav">
+<a aria-label="Guardians of Purity Home" class="logo" href="index.html">
+<img alt="Guardians of Purity" class="logo-img" decoding="async" height="36" loading="eager" src="img/logo.webp" width="36"/>
+<span class="logo-brand-text">Guardians of Purity</span>
+</a>
+<button aria-controls="primary-nav-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="nav-toggle" id="nav-toggle" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="22">
+<line x1="4" x2="20" y1="7" y2="7"></line>
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="17" y2="17"></line>
+</svg>
+</button>
+<div class="tvnav" id="primary-nav-menu">
+<a class="tvnav__item" data-nav="home" href="index.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5z" fill="currentColor"></path></svg></span><span class="tvnav__label">Home</span></a><a class="tvnav__item" data-nav="journey" href="journey.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 3 2 8l10 5 10-5-10-5zm0 8.5L4 7.5v3L12 14.5l8-4v-3l-8 4zm0 5L4 12.5v3L12 19.5l8-4v-3l-8 4z" fill="currentColor"></path></svg></span><span class="tvnav__label">Journey</span></a><a class="tvnav__item" data-nav="resources" href="resources.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm2 4v2h10V8H7zm0 4v2h10v-2H7zm0 4v2h6v-2H7z" fill="currentColor"></path></svg></span><span class="tvnav__label">Resources</span></a><a class="tvnav__item" data-nav="stories" href="success-stories.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z" fill="currentColor"></path></svg></span><span class="tvnav__label">Stories</span></a><a class="tvnav__item" data-nav="prayer" href="prayer.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"></path></svg></span><span class="tvnav__label">Prayer</span></a><a class="tvnav__item" data-nav="contact" href="contacts.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V7H4zm0 10h16V9.8l-8 5-8-5V17z" fill="currentColor"></path></svg></span><span class="tvnav__label">Contact</span></a><a aria-current="page" class="tvnav__item is-active" data-nav="about" href="about.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"></path></svg></span><span class="tvnav__label">About</span></a>
+</div>
+</nav>
+</header>
+</div>
+<main id="main" role="main">
+<!-- About Hero Section -->
+<section class="about-hero flex-col items-center justify-center text-center flex-center">
+<div class="container">
+<h1 class="about-title">About Guardians of Purity</h1>
+<p class="about-subtitle text-center">
             Equipping a generation to walk in truth, purity, and freedom.
           </p>
-        </div>
-      </section>
-
-      <!-- Our Mission -->
-      <section class="our-mission text-center">
-        <div class="container">
-          <h2>Our Mission</h2>
-          <div class="mission-inner flex items-center justify-center">
-            <div class="mission-text text-left">
-              <p>
+</div>
+</section>
+<!-- Our Mission -->
+<section class="our-mission text-center">
+<div class="container">
+<h2>Our Mission</h2>
+<div class="mission-inner flex items-center justify-center">
+<div class="mission-text text-left">
+<p>
                 In every generation, there are silent battles few are brave
                 enough to talk about. Behind screens and smiles, countless young
                 men and women wrestle with temptation, guilt, and the quiet ache
                 of shame.
               </p>
-              <p>
+<p>
                 We’ve been there — the cycle of falling, promising to do better,
                 and feeling lost again. But we also discovered something
                 life-changing: freedom is possible.
               </p>
-              <p>
+<p>
                 Guardians of Purity was created to be more than a website — it’s
-                a movement of healing, renewal, and hope.<br />
+                a movement of healing, renewal, and hope.<br/>
                 Our mission is simple yet powerful: to help young men and women
                 break free from the chains of pornography, masturbation, and
                 shame, and to guide them toward a life of clarity, purity, and
                 purpose.
               </p>
-              <p>
+<p>
                 We believe that real transformation happens when faith meets
                 understanding — when biblical truth intersects with science,
-                psychology, and community.<br />
+                psychology, and community.<br/>
                 Through resources that speak both to the spirit and the mind, we
                 equip individuals to rebuild their identity, renew their
                 thinking, and walk in the freedom God designed for them.
               </p>
-              <p>
+<p>
                 This isn’t about guilt or perfection — it’s about grace,
-                discipline, and restoration.<br />
+                discipline, and restoration.<br/>
                 We walk with every person who’s ready to rise again, to see that
                 purity isn’t about what you’ve lost, but about what God is still
                 able to redeem.
               </p>
-              <p>
-                Here, you are not alone.<br />
+<p>
+                Here, you are not alone.<br/>
                 Here, your story can begin again.
               </p>
-            </div>
-            <aside class="mission-placeholder flex items-center justify-center">
-              <!-- Mission illustration -->
-              <div class="mission-image-wrap">
-                <img
-                  src="img/hands.jpg"
-                  alt="Two hands reaching toward each other"
-                  class="mission-image"
-                  loading="lazy"
-                />
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- Scripture & Reflection Section -->
-      <section class="scripture-reflection text-center">
-        <div class="container">
-          <blockquote class="scripture-quote">
-            “Therefore, if anyone is in Christ, he is a new creation; the old
-            has gone, the new has come!”<br /><span class="scripture-ref"
-              >— 2 Corinthians 5:17 (NIV)</span
-            >
-          </blockquote>
-
-          <div class="reflection-text">
-            <div
-              class="reflection-inner flex items-center justify-center text-left flex-center"
-            >
-              <div
-                class="reflection-content text-left flex-col justify-center items-start"
-              >
-                <p>
-                  You are not defined by your past.<br />
-                  You are not bound by what once held you.<br />
+</div>
+<aside class="mission-placeholder flex items-center justify-center">
+<!-- Mission illustration -->
+<div class="mission-image-wrap">
+<img alt="Two hands reaching toward each other" class="mission-image" decoding="async" height="1500" loading="eager" src="img/hands.webp" width="1000"/>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<!-- Scripture & Reflection Section -->
+<section class="scripture-reflection text-center">
+<div class="container">
+<blockquote class="scripture-quote">
+            “Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!”<br/><span class="scripture-ref">— 2 Corinthians 5:17 (NIV)</span>
+</blockquote>
+<div class="reflection-text">
+<div class="reflection-inner flex items-center justify-center text-left flex-center">
+<div class="reflection-content text-left flex-col justify-center items-start">
+<p>
+                  You are not defined by your past.<br/>
+                  You are not bound by what once held you.<br/>
                   In Christ, you are made new — not patched up, not improved,
                   but reborn.
                 </p>
-                <p>
+<p>
                   Our mission is to help you walk in that newness with
-                  confidence.<br />
+                  confidence.<br/>
                   This is not just a journey of avoiding sin — it's the pursuit
                   of wholeness, purpose, and identity in the One who restores
                   all things.
                 </p>
-              </div>
-              <aside
-                class="reflection-placeholder flex items-center justify-center flex-center"
-              >
-                <div class="reflection-image-wrap">
-                  <img
-                    src="img/teenager2.jpg"
-                    alt="Reflection illustration"
-                    class="reflection-image"
-                    loading="lazy"
-                  />
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Our Story -->
-      <section class="our-story text-center">
-        <div class="container">
-          <h2>Our Story</h2>
-          <div class="story-inner flex items-center justify-center text-left flex-center">
-            <div class="story-content text-left">
-              <p>Guardians of Purity began with a cry in the dark.</p>
-              <p>
+</div>
+<aside class="reflection-placeholder flex items-center justify-center flex-center">
+<div class="reflection-image-wrap">
+<img alt="Reflection illustration" class="reflection-image" decoding="async" height="668" loading="lazy" src="img/teenager2.webp" width="1000"/>
+</div>
+</aside>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Story -->
+<section class="our-story text-center">
+<div class="container">
+<h2>Our Story</h2>
+<div class="story-inner flex items-center justify-center text-left flex-center">
+<div class="story-content text-left">
+<p>Guardians of Purity began with a cry in the dark.</p>
+<p>
                 It was the quiet kind of cry—the one no one hears, the one
                 whispered through clenched fists and tear-stained prayers. It
                 came from a young man who was tired of the cycle. Tired of
                 falling. Tired of hiding. Tired of pretending.
               </p>
-              <p>
+<p>
                 What started as a desperate prayer in a dimly lit room became a
                 path of restoration. Through Scripture, science, and support,
                 breakthrough came—not instantly, not perfectly, but powerfully.
               </p>
-              <div class="story-verse-card">
-                <div class="story-verse-inner">
-                  <blockquote>
+<div class="story-verse-card">
+<div class="story-verse-inner">
+<blockquote>
                     ”…to bestow on them a crown of beauty instead of ashes, the
                     oil of joy instead of mourning, and a garment of praise
                     instead of a spirit of despair.”
                   </blockquote>
-                  <span class="verse-ref">Isaiah 61:3 (NIV)</span>
-                </div>
-              </div>
-              <div class="story-paragraph emphasis">
-                <span class="reflection-label">Reflection:</span>
+<span class="verse-ref">Isaiah 61:3 (NIV)</span>
+</div>
+</div>
+<div class="story-paragraph emphasis">
+<span class="reflection-label">Reflection:</span>
                 This is a story of divine exchange—shame for dignity, secrecy
                 for community, bondage for freedom. “Guardians of Purity” exists
                 because ashes can become beauty. This isn’t just a recovery—it’s
                 a resurrection.
               </div>
-              <p>And that breakthrough wasn't meant to be kept secret.</p>
-            </div>
-            <aside class="story-placeholder flex items-center justify-center flex-center">
-              <div class="story-image-wrap">
-                <img
-                  src="img/teenager.jpg"
-                  alt="Teenager looking at horizon"
-                  class="story-image"
-                  loading="lazy"
-                />
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- The Movement -->
-      <section class="the-movement text-center">
-        <div class="container">
-          <h2>The Movement</h2>
-          <p>
+<p>And that breakthrough wasn't meant to be kept secret.</p>
+</div>
+<aside class="story-placeholder flex items-center justify-center flex-center">
+<div class="story-image-wrap">
+<img alt="Teenager looking at horizon" class="story-image" decoding="async" height="667" loading="lazy" src="img/teenager.webp" width="1000"/>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<!-- The Movement -->
+<section class="the-movement text-center">
+<div class="container">
+<h2>The Movement</h2>
+<p>
             Guardians of Purity was born not from perfection but from
             redemption. From one story, thousands are now being written. What
             began as a journal became a website. What began as shame became a
             testimony. What began as a personal journey became a movement.
           </p>
-          <p>
+<p>
             Today, Guardians of Purity is a growing global community of men and
             women rising from silence into freedom—rooted in God's truth, backed
             by neuroscience, and fueled by real transformation.
           </p>
-          <p>
+<p>
             You are not alone. This is our story—and now it can be yours too.
           </p>
-        </div>
-      </section>
-      <!-- Our Values -->
-      <section class="our-values text-center">
-        <div class="container values-grid">
-          <div class="value-item text-center">
-            <h3>Truth</h3>
-            <p>
+</div>
+</section>
+<!-- Our Values -->
+<section class="our-values text-center">
+<div class="container values-grid">
+<div class="value-item text-center">
+<h3>Truth</h3>
+<p>
               We believe in the power of Scripture and the clarity it brings to
               modern-day struggles.
             </p>
-          </div>
-          <div class="value-item text-center">
-            <h3>Grace</h3>
-            <p>
+</div>
+<div class="value-item text-center">
+<h3>Grace</h3>
+<p>
               Everyone’s story matters. We offer compassion, not condemnation,
               as people grow.
             </p>
-          </div>
-          <div class="value-item text-center">
-            <h3>Accountability</h3>
-            <p>
+</div>
+<div class="value-item text-center">
+<h3>Accountability</h3>
+<p>
               Healing happens in community. We provide tools, partners, and
               structure for lasting change.
             </p>
-          </div>
-          <div class="value-item text-center">
-            <h3>Discipline</h3>
-            <p>
+</div>
+<div class="value-item text-center">
+<h3>Discipline</h3>
+<p>
               We teach daily habits and long-term strategies to support lasting
               freedom.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Meet the Founder -->
-      <section class="meet-founder text-center">
-        <div class="container">
-          <h2>Meet the Founder</h2>
-          <p>
+</div>
+</div>
+</section>
+<!-- Meet the Founder -->
+<section class="meet-founder text-center">
+<div class="container">
+<h2>Meet the Founder</h2>
+<p>
             Yegor Hambaryan started Guardians of Purity out of a desire to help
             others walk the same path of breakthrough he experienced. His story
             of resilience, faith, and transformation fuels every part of this
             mission.
           </p>
-          <div
-            class="founder-photo-placeholder flex items-center justify-center flex-center"
-          >
-            <img src="img/YegorHambaryan.webp" alt="Yegor Hambaryan, Founder of Guardians of Purity" class="founder-photo" loading="lazy" />
-          </div>
-        </div>
-      </section>
-
-      <!-- Get Involved -->
-      <section class="get-involved text-center">
-        <div class="container">
-          <h2>Join the Movement</h2>
-          <p>
+<div class="founder-photo-placeholder flex items-center justify-center flex-center">
+<img alt="Yegor Hambaryan, Founder of Guardians of Purity" class="founder-photo" decoding="async" height="699" loading="lazy" src="img/YegorHambaryan.webp" width="1000"/>
+</div>
+</div>
+</section>
+<!-- Get Involved -->
+<section class="get-involved text-center">
+<div class="container">
+<h2>Join the Movement</h2>
+<p>
             If you're ready to step into purity, rebuild your life, or help
             others do the same—you're not alone. Explore our resources, sign up
             for community updates, or connect with our team to get started.
           </p>
-          <a href="resources.html" class="cta-button">Explore Resources</a>
-        </div>
-      </section>
-
-      <!-- Testimonials Section -->
-      <section class="testimonials text-center">
-        <div class="container">
-          <h2>Testimonials</h2>
-          <div class="testimonials-grid">
-            <div class="testimonial-item text-left">
-              <blockquote>
+<a class="cta-button" href="resources.html">Explore Resources</a>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="testimonials text-center">
+<div class="container">
+<h2>Testimonials</h2>
+<div class="testimonials-grid">
+<div class="testimonial-item text-left">
+<blockquote>
                 “Guardians of Purity gave me hope when I thought I was alone.
                 The community and resources changed my life.”
               </blockquote>
-              <p class="testimonial-author">— Alex, 22</p>
-            </div>
-            <div class="testimonial-item text-left">
-              <blockquote>
+<p class="testimonial-author">— Alex, 22</p>
+</div>
+<div class="testimonial-item text-left">
+<blockquote>
                 “I found freedom and support here that I never found anywhere
                 else. Thank you for believing in me.”
               </blockquote>
-              <p class="testimonial-author">— Sarah, 19</p>
-            </div>
-            <div class="testimonial-item text-left">
-              <blockquote>
+<p class="testimonial-author">— Sarah, 19</p>
+</div>
+<div class="testimonial-item text-left">
+<blockquote>
                 “The practical tools and biblical truth helped me break old
                 habits and start fresh.”
               </blockquote>
-              <p class="testimonial-author">— Michael, 27</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Timeline Section -->
-      <section class="timeline text-center">
-        <div class="container">
-          <h2>Our Journey</h2>
-          <ul class="timeline-list">
-            <li>
-              <span class="timeline-year flex items-center justify-center flex-center"
-                >2018</span
-              >
+<p class="testimonial-author">— Michael, 27</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="timeline text-center">
+<div class="container">
+<h2>Our Journey</h2>
+<ul class="timeline-list">
+<li>
+<span class="timeline-year flex items-center justify-center flex-center">2018</span>
               Guardians of Purity founded as a personal blog and prayer group.
             </li>
-            <li>
-              <span class="timeline-year flex items-center justify-center flex-center"
-                >2020</span
-              >
+<li>
+<span class="timeline-year flex items-center justify-center flex-center">2020</span>
               Launched first online support community and resource library.
             </li>
-            <li>
-              <span class="timeline-year flex items-center justify-center flex-center"
-                >2022</span
-              >
+<li>
+<span class="timeline-year flex items-center justify-center flex-center">2022</span>
               Expanded to reach thousands globally; partnered with local
               churches.
             </li>
-            <li>
-              <span class="timeline-year flex items-center justify-center flex-center"
-                >2025</span
-              >
+<li>
+<span class="timeline-year flex items-center justify-center flex-center">2025</span>
               Developed new programs for youth, families, and leaders.
             </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Ministry Partnerships Section -->
-      <section class="ministry-partnerships text-center">
-        <div class="container">
-          <h2>Ministry Partnerships</h2>
-          <p>
+</ul>
+</div>
+</section>
+<!-- Ministry Partnerships Section -->
+<section class="ministry-partnerships text-center">
+<div class="container">
+<h2>Ministry Partnerships</h2>
+<p>
             We are grateful to collaborate with churches, ministries, and
             organizations who share our vision for purity and freedom. Together,
             we equip and empower communities to break the cycle of addiction and
             shame.
           </p>
-          <ul class="partnerships-list">
-            <li>
-              <div class="partner-item flex-col items-center">
-                <img
-                  src="img/logo.png"
-                  alt="Hope Church Logo"
-                  class="partner-logo"
-                  loading="lazy"
-                />
-                <span class="partner-name">Hope Church</span>
-              </div>
-            </li>
-            <li>
-              <div class="partner-item flex-col items-center">
-                <img
-                  src="img/logo.png"
-                  alt="Freedom Ministries Logo"
-                  class="partner-logo"
-                  loading="lazy"
-                />
-                <span class="partner-name">Freedom Ministries</span>
-              </div>
-            </li>
-            <li>
-              <div class="partner-item flex-col items-center">
-                <img
-                  src="img/logo.png"
-                  alt="Youth for Purity Logo"
-                  class="partner-logo"
-                  loading="lazy"
-                />
-                <span class="partner-name">Youth for Purity</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <div class="separated_block last">
-
-      <footer
-        class="footer separated_block_corner"
-        id="footer"
-        role="contentinfo"
-      >
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <div class="footer-nav__col">
-            <p class="footer-nav__heading">Explore</p>
-            <ul class="footer-nav__list">
-              <li><a href="journey.html" class="footer-link">Journey</a></li>
-              <li><a href="prayer.html" class="footer-link">Prayer</a></li>
-              <li><a href="resources.html" class="footer-link">Resources</a></li>
-              <li><a href="about.html" class="footer-link">About</a></li>
-            </ul>
-          </div>
-          <div class="footer-nav__col">
-            <p class="footer-nav__heading">Support</p>
-            <ul class="footer-nav__list">
-              <li><a href="faq.html" class="footer-link">FAQ</a></li>
-              <li><a href="contacts.html" class="footer-link">Contact</a></li>
-              <li><a href="support.html" class="footer-link">Support</a></li>
-            </ul>
-          </div>
-          <div class="footer-nav__col">
-            <p class="footer-nav__heading">Legal</p>
-            <ul class="footer-nav__list">
-              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
-              <li><a href="terms.html" class="footer-link footer-link--dim">Terms of Service</a></li>
-            </ul>
-          </div>
-        </nav>
-        <div class="footer-social">
-          <a href="https://facebook.com" class="social-link">Facebook</a>
-          <a href="https://instagram.com" class="social-link">Instagram</a>
-          <a href="https://youtube.com" class="social-link">YouTube</a>
-        </div>
-        <p class="footer-contact">Email: support@guardiansofpurity.com</p>
-        <p class="footer-copyright">© 2026 Guardians of Purity</p>
-      </footer>
-    </div>
-
-    <!-- JavaScript Libraries -->
-    <script src="js/storage.js"></script>
-    <script src="js/script.js"></script>
-  </body>
+<ul class="partnerships-list">
+<li>
+<div class="partner-item flex-col items-center">
+<img alt="Hope Church Logo" class="partner-logo" decoding="async" height="128" loading="lazy" src="img/logo.webp" width="128"/>
+<span class="partner-name">Hope Church</span>
+</div>
+</li>
+<li>
+<div class="partner-item flex-col items-center">
+<img alt="Freedom Ministries Logo" class="partner-logo" decoding="async" height="128" loading="lazy" src="img/logo.webp" width="128"/>
+<span class="partner-name">Freedom Ministries</span>
+</div>
+</li>
+<li>
+<div class="partner-item flex-col items-center">
+<img alt="Youth for Purity Logo" class="partner-logo" decoding="async" height="128" loading="lazy" src="img/logo.webp" width="128"/>
+<span class="partner-name">Youth for Purity</span>
+</div>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<div class="separated_block last">
+<footer class="footer separated_block_corner" id="footer" role="contentinfo">
+<nav aria-label="Footer navigation" class="footer-nav">
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Explore</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="journey.html">Journey</a></li>
+<li><a class="footer-link" href="prayer.html">Prayer</a></li>
+<li><a class="footer-link" href="resources.html">Resources</a></li>
+<li><a class="footer-link" href="success-stories.html">Stories</a></li>
+<li><a class="footer-link" href="about.html">About</a></li>
+</ul>
+</div>
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Support</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="faq.html">FAQ</a></li>
+<li><a class="footer-link" href="contacts.html">Contact</a></li>
+<li><a class="footer-link" href="support.html">Support</a></li>
+</ul>
+</div>
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Legal</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="privacy-policy.html">Privacy Policy</a></li>
+<li><a class="footer-link" href="terms.html">Terms of Use</a></li>
+</ul>
+</div>
+</nav>
+<div class="footer-app-badge">
+<a aria-label="Download Guardians of Purity on the App Store" class="app-store-badge-link" href="https://apps.apple.com/us/app/guardians-of-purity/id6762563331" rel="noopener noreferrer" target="_blank">
+<img alt="Download on the App Store" class="app-store-badge-img" decoding="async" height="44" loading="lazy" src="img/app-store-badge.svg" width="132"/>
+</a>
+</div>
+<p class="footer-contact">Email: <a href="mailto:support@guardiansofpurity.com">support@guardiansofpurity.com</a></p>
+<p class="footer-copy">© 2026 Guardians of Purity</p>
+</footer>
+</div>
+<!-- JavaScript Libraries -->
+<script src="js/storage.js?v=20261231"></script>
+<script src="js/script.js?v=20261231"></script>
+<script src="js/v2-ui.js?v=20261231"></script></body>
 </html>

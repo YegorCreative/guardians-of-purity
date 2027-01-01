@@ -89,7 +89,7 @@ p {
       rgba(0, 0, 0, 0.18) 50%,
       rgba(0, 0, 0, 0.35) 100%
     ),
-    url("../img/backgroun-1.jpg") center/cover no-repeat;
+    url("../img/backgroun-1.webp") center/cover no-repeat;
 }
 
 /* ─── Hero Vertical Centering & Spacing ─── */

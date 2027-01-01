@@ -1,410 +1,328 @@
 <!DOCTYPE html>
+
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 29 - Understanding Triggers and Developing Guardrails | Guardians of Purity</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&family=Raleway:wght@400;600&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="CSS/styles.css" />
-  <link rel="stylesheet" href="CSS/header.css" />
-  <link rel="stylesheet" href="CSS/footer.css" />
-  <link rel="stylesheet" href="CSS/styles-responsive.css" />
-  <link rel="stylesheet" href="CSS/page/chapter.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chapter 29: Understanding Triggers and Developing Guardrails | Guardians of Purity</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Open+Sans:wght@400;600&amp;family=Raleway:wght@400;600&amp;family=Playfair+Display:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="CSS/styles.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/header.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/footer.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/styles-responsive.css?v=20261231" rel="stylesheet"/>
+<link href="CSS/page/chapter.css?v=20261231" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 
+<meta content="Read Chapter 29 (Understanding Triggers and Developing Guardrails) in the 42-chapter Guardians of Purity journey — biblical teaching, parable, reflection, and prayer." name="description"/><meta content="app-id=6762563331" name="apple-itunes-app"/><meta content="#8E6BC4" name="theme-color"/><meta content="website" property="og:type"/><meta content="Guardians of Purity" property="og:site_name"/><meta content="Chapter 29: Understanding Triggers and Developing Guardrails | Guardians of Purity" property="og:title"/><meta content="Read Chapter 29 (Understanding Triggers and Developing Guardrails) in the 42-chapter Guardians of Purity journey — biblical teaching, parable, reflection, and prayer." property="og:description"/><meta content="https://guardiansofpurity.com/chapter29.html" property="og:url"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="Chapter 29: Understanding Triggers and Developing Guardrails | Guardians of Purity" name="twitter:title"/><meta content="Read Chapter 29 (Understanding Triggers and Developing Guardrails) in the 42-chapter Guardians of Purity journey — biblical teaching, parable, reflection, and prayer." name="twitter:description"/><meta content="https://guardiansofpurity.com/img/og-image.jpg" name="twitter:image"/><link href="https://guardiansofpurity.com/chapter29.html" rel="canonical"/><link href="favicon.ico?v=20261231" rel="icon" sizes="any"/><link href="img/favicon-32x32.png?v=20261231" rel="icon" sizes="32x32" type="image/png"/><link href="img/apple-touch-icon.png?v=20261231" rel="apple-touch-icon" sizes="180x180"/><link href="CSS/v2-theme.css?v=20261231-2" rel="stylesheet"/></head>
 <body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  <a id="scrollToTopButton" role="button" tabindex="0" aria-label="Scroll to top" title="Scroll to top">&#x2191;</a>
-  <div class="separated_block first">
-    <header class="header" role="banner">
-      <nav class="navbar" id="main-nav" role="navigation">
-      <a href="index.html" class="logo">
-        <img
-          src="./img/logo.png"
-          alt="Guardians of Purity Logo"
-          class="logo-img"
-          loading="eager"
-        />
-      </a>
-
-      <div class="tvnav" id="primary-nav-menu" aria-label="Primary">
-        <a href="index.html" class="tvnav__item" data-nav="home">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Home</span>
-        </a>
-
-        <a href="journey.html" class="tvnav__item" data-nav="journey">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 3 2 8l10 5 10-5-10-5zm0 8L2 6v4l10 5 10-5V6l-10 5zm0 6L2 12v4l10 5 10-5v-4l-10 5z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Journey</span>
-        </a>
-
-        <a href="resources.html" class="tvnav__item" data-nav="resources">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M6 3h11a2 2 0 0 1 2 2v15a1 1 0 0 1-1 1H7a3 3 0 0 0-3 3V5a2 2 0 0 1 2-2zm1 4v12h10V7H7z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Resources</span>
-        </a>
-
-        <a href="success-stories.html" class="tvnav__item" data-nav="success-stories">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Stories</span>
-        </a>
-
-        <a href="prayer.html" class="tvnav__item" data-nav="prayer">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Prayer</span>
-        </a>
-
-        <a href="contacts.html" class="tvnav__item" data-nav="contact">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">Contact</span>
-        </a>
-
-        <a href="about.html" class="tvnav__item" data-nav="about">
-          <span class="tvnav__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-              <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tvnav__label">About</span>
-        </a>
-      </div>
-    </nav>
-    </header>
-  </div>
-
-  <section class="chapterOne-section" id="main">
-    <div class="chapterOne-overlay">
-      <div class="chapterOne-content">
-        <h1 class="chapterOne-title">Understanding Triggers and Developing Guardrails</h1>
-        <div class="chapterOne-verse-container">
-          <p class="chapterOne-verse">"Be alert and of sober mind. Your enemy the devil prowls around like a roaring lion looking for someone to devour."</p>
-          <span class="chapterOne-verseRef">(1 Peter 5:8)</span>
-        </div>
-        <p class="chapterOne-quote">Freedom grows when we recognize danger early and build boundaries before the fall.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapterOne-parable-section" id="parable">
-    <div class="chapterOne-parable-container">
-      <h2 class="chapterOne-parable-title">Parable: The Mountain Goat and the Wooden Rail</h2>
-      <div class="chapterOne-parable-body">
-        <div class="chapterOne-parable-image">
-          <img src="img/chapterAssets/chapter29.webp" alt="Illustration for the parable The Mountain Goat and the Wooden Rail" loading="lazy" />
-        </div>
-        <p class="chapterOne-paragraph">High on a steep mountain lived a young mountain goat who loved to explore the narrow cliff paths.</p>
-        <p class="chapterOne-paragraph">The trails were beautiful, winding along rocky edges where clouds floated below. The goat was strong and sure-footed, and he believed he could walk anywhere without danger.</p>
-        <p class="chapterOne-paragraph">One afternoon, while chasing a butterfly along the path, his hoof slipped on loose gravel. Pebbles tumbled down the cliff, disappearing into the fog below.</p>
-        <p class="chapterOne-paragraph">The young goat froze.</p>
-        <p class="chapterOne-paragraph">An older goat watching from a nearby rock said calmly, "These paths are beautiful, but they are not harmless."</p>
-        <p class="chapterOne-paragraph">The young goat looked down at the edge and felt the wind rushing past the cliff.</p>
-        <p class="chapterOne-paragraph">"What should I do?" he asked.</p>
-        <p class="chapterOne-paragraph">The older goat led him to a place where travelers had placed wooden rails along the most dangerous parts of the trail.</p>
-        <p class="chapterOne-paragraph">"We build rails," the elder said, "not because we plan to fall-but because we understand the mountain."</p>
-        <p class="chapterOne-paragraph">The young goat began helping place wooden posts along the narrow path.</p>
-        <p class="chapterOne-paragraph">Soon the trail was safer. The cliff was still there, the wind still blew, but the rails protected those who walked the path.</p>
-        <p class="chapterOne-paragraph">And the young goat learned something important.</p>
-        <p class="chapterOne-paragraph">Wisdom was not pretending danger did not exist.</p>
-        <p class="chapterOne-paragraph">Wisdom was preparing for it.</p>
-      </div>
-      <div class="chapterOne-moral-box">
-        <strong>Moral:</strong><br />
+<a class="skip-link" href="#main">Skip to content</a>
+<a aria-label="Scroll to top" id="scrollToTopButton" role="button" tabindex="0" title="Scroll to top">↑</a>
+<div class="separated_block first">
+<header class="header" role="banner">
+<nav aria-label="Primary navigation" class="navbar" id="main-nav">
+<a aria-label="Guardians of Purity Home" class="logo" href="index.html">
+<img alt="Guardians of Purity" class="logo-img" decoding="async" height="36" loading="eager" src="img/logo.webp" width="36"/>
+<span class="logo-brand-text">Guardians of Purity</span>
+</a>
+<button aria-controls="primary-nav-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="nav-toggle" id="nav-toggle" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="22">
+<line x1="4" x2="20" y1="7" y2="7"></line>
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="17" y2="17"></line>
+</svg>
+</button>
+<div class="tvnav" id="primary-nav-menu">
+<a class="tvnav__item" data-nav="home" href="index.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5z" fill="currentColor"></path></svg></span><span class="tvnav__label">Home</span></a><a aria-current="page" class="tvnav__item is-active" data-nav="journey" href="journey.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 3 2 8l10 5 10-5-10-5zm0 8.5L4 7.5v3L12 14.5l8-4v-3l-8 4zm0 5L4 12.5v3L12 19.5l8-4v-3l-8 4z" fill="currentColor"></path></svg></span><span class="tvnav__label">Journey</span></a><a class="tvnav__item" data-nav="resources" href="resources.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm2 4v2h10V8H7zm0 4v2h10v-2H7zm0 4v2h6v-2H7z" fill="currentColor"></path></svg></span><span class="tvnav__label">Resources</span></a><a class="tvnav__item" data-nav="stories" href="success-stories.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z" fill="currentColor"></path></svg></span><span class="tvnav__label">Stories</span></a><a class="tvnav__item" data-nav="prayer" href="prayer.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"></path></svg></span><span class="tvnav__label">Prayer</span></a><a class="tvnav__item" data-nav="contact" href="contacts.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V7H4zm0 10h16V9.8l-8 5-8-5V17z" fill="currentColor"></path></svg></span><span class="tvnav__label">Contact</span></a><a class="tvnav__item" data-nav="about" href="about.html"><span aria-hidden="true" class="tvnav__icon"><svg focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"></path></svg></span><span class="tvnav__label">About</span></a>
+</div>
+</nav>
+</header>
+</div><main id="main">
+<section class="chapterOne-section" id="main">
+<div class="chapterOne-overlay">
+<div class="chapterOne-content">
+<h1 class="chapterOne-title">Understanding Triggers and Developing Guardrails</h1>
+<div class="chapterOne-verse-container">
+<p class="chapterOne-verse">"Be alert and of sober mind. Your enemy the devil prowls around like a roaring lion looking for someone to devour."</p>
+<span class="chapterOne-verseRef">(1 Peter 5:8)</span>
+</div>
+<p class="chapterOne-quote">Freedom grows when we recognize danger early and build boundaries before the fall.</p>
+</div>
+</div>
+</section>
+<section class="chapterOne-parable-section" id="parable">
+<div class="chapterOne-parable-container">
+<h2 class="chapterOne-parable-title">Parable: The Mountain Goat and the Wooden Rail</h2>
+<div class="chapterOne-parable-body">
+<div class="chapterOne-parable-image">
+<img alt="Illustration for the parable The Mountain Goat and the Wooden Rail" decoding="async" height="1350" loading="eager" src="img/chapterAssets/chapter29.webp" width="900"/>
+</div>
+<p class="chapterOne-paragraph">High on a steep mountain lived a young mountain goat who loved to explore the narrow cliff paths.</p>
+<p class="chapterOne-paragraph">The trails were beautiful, winding along rocky edges where clouds floated below. The goat was strong and sure-footed, and he believed he could walk anywhere without danger.</p>
+<p class="chapterOne-paragraph">One afternoon, while chasing a butterfly along the path, his hoof slipped on loose gravel. Pebbles tumbled down the cliff, disappearing into the fog below.</p>
+<p class="chapterOne-paragraph">The young goat froze.</p>
+<p class="chapterOne-paragraph">An older goat watching from a nearby rock said calmly, "These paths are beautiful, but they are not harmless."</p>
+<p class="chapterOne-paragraph">The young goat looked down at the edge and felt the wind rushing past the cliff.</p>
+<p class="chapterOne-paragraph">"What should I do?" he asked.</p>
+<p class="chapterOne-paragraph">The older goat led him to a place where travelers had placed wooden rails along the most dangerous parts of the trail.</p>
+<p class="chapterOne-paragraph">"We build rails," the elder said, "not because we plan to fall-but because we understand the mountain."</p>
+<p class="chapterOne-paragraph">The young goat began helping place wooden posts along the narrow path.</p>
+<p class="chapterOne-paragraph">Soon the trail was safer. The cliff was still there, the wind still blew, but the rails protected those who walked the path.</p>
+<p class="chapterOne-paragraph">And the young goat learned something important.</p>
+<p class="chapterOne-paragraph">Wisdom was not pretending danger did not exist.</p>
+<p class="chapterOne-paragraph">Wisdom was preparing for it.</p>
+</div>
+<div class="chapterOne-moral-box">
+<strong>Moral:</strong><br/>
         The wise do not wait until they fall. They build guardrails before danger reaches them.
       </div>
-    </div>
-  </section>
-
-  <section class="chapterOne-teaching-section" id="intro">
-    <div class="chapterOne-teaching-container">
-      <h2 class="chapterOne-teaching-title">Introduction: Why Understanding Triggers Is Crucial</h2>
-      <p class="chapterOne-teaching-text">Triggers are the situations, emotions, or thoughts that lead you into behaviors you want to avoid, such as pornography or masturbation. Recognizing these triggers is the first step in breaking free from destructive habits. Once identified, developing guardrails - practical boundaries to protect yourself - is essential for staying on the path of purity. This chapter will help you understand common triggers, identify your own, and set up effective safeguards.</p>
-    </div>
-  </section>
-
-  <section class="chapterOne-teaching-section" id="section1">
-    <div class="chapterOne-teaching-container">
-      <h2 class="chapterOne-teaching-title">1. What Are Triggers?</h2>
-      <ul class="chapterOne-bullets">
-        <li><strong>Definition:</strong> A trigger is anything that activates a craving or impulse to engage in a specific behavior.</li>
-        <li><strong>Types of Triggers:</strong></li>
-        <li><strong>Emotional Triggers:</strong> Stress, loneliness, boredom, or sadness.</li>
-        <li><strong>Environmental Triggers:</strong> Being alone in private spaces, late nights, or unfiltered internet access.</li>
-        <li><strong>Behavioral Triggers:</strong> Patterns or habits, such as staying up late scrolling social media or visiting certain websites.</li>
-      </ul>
-      <blockquote class="chapterOne-scripture">
-        "So, if you think you are standing firm, be careful that you do not fall!"<br />
-        <span class="chapterOne-verseRef">(1 Corinthians 10:12)</span>
-      </blockquote>
-      <div class="chapterOne-reflection-area">
-        <div class="chapterOne-reflect-box">
-          <h3>Reflection Questions</h3>
-          <ol>
-            <li>What situations or emotions make you more likely to fall into temptation?</li>
-            <li>Are there specific places or times when you feel most vulnerable?</li>
-            <li>What habits or routines may be contributing to your struggles?</li>
-          </ol>
-        </div>
-        <div class="chapterOne-journal-box">
-          <label for="chapter29-journal1"><strong>Your Journal:</strong> What stood out to you?</label>
-          <textarea id="chapter29-journal1" placeholder="Type your thoughts here..."></textarea>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapterOne-teaching-section" id="section2">
-    <div class="chapterOne-teaching-container">
-      <h2 class="chapterOne-teaching-title">2. Identifying Your Personal Triggers</h2>
-      <ul class="chapterOne-bullets">
-        <li><strong>Track Your Patterns:</strong> Keep a journal for one week, noting the times, places, and emotions that precede moments of temptation.</li>
-        <li><strong>Look for Recurring Themes:</strong> Pay attention to repeated situations that make you vulnerable.</li>
-        <li><strong>Be Honest with Yourself:</strong> Acknowledge triggers without shame or defensiveness. Self-awareness is key to growth.</li>
-        <li><strong>Ask for Feedback:</strong> A trusted accountability partner or mentor can help you identify triggers you may not notice yourself.</li>
-      </ul>
-      <div class="chapterOne-action-box">
-        <h3>Do This Now</h3>
-        <p>Write down three triggers you have noticed in your life. For each trigger, note how it makes you feel and what typically happens as a result.</p>
-      </div>
-      <div class="chapterOne-journal-box">
-        <label for="chapter29-journal2"><strong>Your Journal:</strong> What stood out to you?</label>
-        <textarea id="chapter29-journal2" placeholder="Type your thoughts here..."></textarea>
-      </div>
-    </div>
-  </section>
-
-  <section class="reflection-timer-module" aria-label="15-minute reflection break">
-    <h3>15-Minute Break</h3>
-    <p class="timer-encouragement">Take this time to pause, pray, and identify your key triggers before moving forward.</p>
-    <div class="reflection-timer-display" aria-live="polite" aria-atomic="true">15:00</div>
-    <div class="timer-controls">
-      <button type="button" class="reflection-timer-btn btn-start">Start Timer</button>
-      <button type="button" class="reflection-timer-btn btn-stop" hidden>Stop Timer</button>
-      <button type="button" class="reflection-timer-btn btn-restart">Restart Timer</button>
-    </div>
-    <p class="timer-completion-message" aria-live="polite">Time's up. Come back when you're ready.</p>
-    <div class="timer-waves" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="timerWaveSketchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#3b82f6" />
-            <stop offset="50%" stop-color="#a855f7" />
-            <stop offset="100%" stop-color="#ec4899" />
-          </linearGradient>
-        </defs>
-        <path class="wave-path" d="M -10,35 C 30,85 70,85 110,35" stroke="url(#timerWaveSketchGrad)" />
-        <path class="wave-path" d="M -10,45 C 35,95 65,95 110,45" stroke="url(#timerWaveSketchGrad)" />
-        <path class="wave-path" d="M -10,25 C 25,80 75,80 110,25" stroke="url(#timerWaveSketchGrad)" />
-        <path class="wave-path" d="M -10,55 C 40,105 60,105 110,55" stroke="url(#timerWaveSketchGrad)" />
-        <path class="wave-path" d="M -10,40 C 30,90 70,90 110,40" stroke="url(#timerWaveSketchGrad)" />
-      </svg>
-    </div>
-  </section>
-
-  <section class="chapterOne-teaching-section" id="section3">
-    <div class="chapterOne-teaching-container">
-      <h2 class="chapterOne-teaching-title">3. Developing Guardrails to Stay Safe</h2>
-      <p class="chapterOne-teaching-text">Guardrails are proactive measures that help you avoid situations where you are more likely to give in to temptation. They act as physical and mental boundaries to keep you on the right path.</p>
-      <ul class="chapterOne-bullets">
-        <li><strong>Practical Guardrails:</strong></li>
-        <li><strong>Time Management:</strong> Set specific times for sleep and wakefulness to avoid idleness during vulnerable hours.</li>
-        <li><strong>Device Restrictions:</strong> Use accountability software like Covenant Eyes or screen time restrictions to block inappropriate content.</li>
-        <li><strong>Physical Environment:</strong> Avoid being alone in spaces that trigger temptation, such as your bedroom or bathroom.</li>
-        <li><strong>Emotional Guardrails:</strong></li>
-        <li><strong>Address Emotional Triggers:</strong> Find healthy outlets for emotions, like talking to a friend, journaling, or exercising.</li>
-        <li><strong>Practice Gratitude:</strong> Shift your focus from what you lack to what you have by listing three things you are grateful for each day.</li>
-        <li><strong>Spiritual Guardrails:</strong></li>
-        <li><strong>Prayer and Scripture:</strong> Use God's Word to counter lies and temptation.</li>
-      </ul>
-      <blockquote class="chapterOne-scripture">
-        "I have hidden Your word in my heart that I might not sin against You."<br />
-        <span class="chapterOne-verseRef">(Psalm 119:11)</span>
-      </blockquote>
-      <ul class="chapterOne-bullets">
-        <li><strong>Accountability:</strong> Stay connected to someone who will pray for you and check in regularly.</li>
-      </ul>
-      <div class="chapterOne-reflection-area">
-        <div class="chapterOne-reflect-box">
-          <h3>Reflection Questions</h3>
-          <ol>
-            <li>What physical guardrails can you implement to protect yourself from temptation?</li>
-            <li>How can you address emotional triggers in a healthy way?</li>
-            <li>Who can you invite into your journey to hold you accountable?</li>
-          </ol>
-        </div>
-        <div class="chapterOne-journal-box">
-          <label for="chapter29-journal3"><strong>Your Journal:</strong> What stood out to you?</label>
-          <textarea id="chapter29-journal3" placeholder="Type your thoughts here..."></textarea>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapterOne-teaching-section" id="section4">
-    <div class="chapterOne-teaching-container">
-      <h2 class="chapterOne-teaching-title">4. Maintaining and Adjusting Your Guardrails</h2>
-      <ul class="chapterOne-bullets">
-        <li><strong>Evaluate Regularly:</strong> Check in with yourself weekly to see if your guardrails are working or need adjustments.</li>
-        <li><strong>Stay Flexible:</strong> Life circumstances change, and your boundaries may need to evolve over time.</li>
-        <li><strong>Celebrate Progress:</strong> Acknowledge small victories and thank God for helping you stay on track.</li>
-      </ul>
-      <blockquote class="chapterOne-scripture">
-        "The prudent see danger and take refuge, but the simple keep going and pay the penalty."<br />
-        <span class="chapterOne-verseRef">(Proverbs 27:12)</span>
-      </blockquote>
-      <div class="chapterOne-action-box">
-        <h3>Do This Now</h3>
-        <p>List three guardrails you can implement today, and commit to reviewing their effectiveness after one week.</p>
-      </div>
-      <div class="chapterOne-journal-box">
-        <label for="chapter29-journal4"><strong>Your Journal:</strong> What stood out to you?</label>
-        <textarea id="chapter29-journal4" placeholder="Type your thoughts here..."></textarea>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapterOne-teaching-section" id="section5">
-    <div class="chapterOne-teaching-container">
-      <h2 class="chapterOne-teaching-title">5. Moving Forward with Awareness and Wisdom</h2>
-      <p class="chapterOne-teaching-text">Understanding triggers and setting up guardrails are acts of wisdom and humility. They show that you recognize your weaknesses and are committed to protecting yourself from falling into sin. While these strategies are practical, true freedom comes from relying on God's strength and grace.</p>
-      <p class="chapterOne-teaching-text"><strong>Key Reminder:</strong> Triggers and temptations will always exist, but with God's help, you can resist and walk in victory.</p>
-      <div class="chapterOne-journal-box">
-        <label for="chapter29-journal5"><strong>Your Journal:</strong> What stood out to you?</label>
-        <textarea id="chapter29-journal5" placeholder="Type your thoughts here..."></textarea>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapterOne-prayer-section" id="prayer">
-    <div class="chapterOne-prayer-container">
-      <h2 class="chapterOne-prayer-title">Prayer for Chapter 29 <i class="fa-solid fa-hands-praying" aria-hidden="true"></i></h2>
-      <p class="chapterOne-prayer-text">
-        Heavenly Father,<br /><br />
+</div>
+</section>
+<section class="chapterOne-teaching-section" id="intro">
+<div class="chapterOne-teaching-container">
+<h2 class="chapterOne-teaching-title">Introduction: Why Understanding Triggers Is Crucial</h2>
+<p class="chapterOne-teaching-text">Triggers are the situations, emotions, or thoughts that lead you into behaviors you want to avoid, such as pornography or masturbation. Recognizing these triggers is the first step in breaking free from destructive habits. Once identified, developing guardrails - practical boundaries to protect yourself - is essential for staying on the path of purity. This chapter will help you understand common triggers, identify your own, and set up effective safeguards.</p>
+</div>
+</section>
+<section class="chapterOne-teaching-section" id="section1">
+<div class="chapterOne-teaching-container">
+<h2 class="chapterOne-teaching-title">1. What Are Triggers?</h2>
+<ul class="chapterOne-bullets">
+<li><strong>Definition:</strong> A trigger is anything that activates a craving or impulse to engage in a specific behavior.</li>
+<li><strong>Types of Triggers:</strong></li>
+<li><strong>Emotional Triggers:</strong> Stress, loneliness, boredom, or sadness.</li>
+<li><strong>Environmental Triggers:</strong> Being alone in private spaces, late nights, or unfiltered internet access.</li>
+<li><strong>Behavioral Triggers:</strong> Patterns or habits, such as staying up late scrolling social media or visiting certain websites.</li>
+</ul>
+<blockquote class="chapterOne-scripture">
+        "So, if you think you are standing firm, be careful that you do not fall!"<br/>
+<span class="chapterOne-verseRef">(1 Corinthians 10:12)</span>
+</blockquote>
+<div class="chapterOne-reflection-area">
+<div class="chapterOne-reflect-box">
+<h3>Reflection Questions</h3>
+<ol>
+<li>What situations or emotions make you more likely to fall into temptation?</li>
+<li>Are there specific places or times when you feel most vulnerable?</li>
+<li>What habits or routines may be contributing to your struggles?</li>
+</ol>
+</div>
+<div class="chapterOne-journal-box">
+<label for="chapter29-journal1"><strong>Your Journal:</strong> What stood out to you?</label>
+<textarea id="chapter29-journal1" placeholder="Type your thoughts here..."></textarea>
+</div>
+</div>
+</div>
+</section>
+<section class="chapterOne-teaching-section" id="section2">
+<div class="chapterOne-teaching-container">
+<h2 class="chapterOne-teaching-title">2. Identifying Your Personal Triggers</h2>
+<ul class="chapterOne-bullets">
+<li><strong>Track Your Patterns:</strong> Keep a journal for one week, noting the times, places, and emotions that precede moments of temptation.</li>
+<li><strong>Look for Recurring Themes:</strong> Pay attention to repeated situations that make you vulnerable.</li>
+<li><strong>Be Honest with Yourself:</strong> Acknowledge triggers without shame or defensiveness. Self-awareness is key to growth.</li>
+<li><strong>Ask for Feedback:</strong> A trusted accountability partner or mentor can help you identify triggers you may not notice yourself.</li>
+</ul>
+<div class="chapterOne-action-box">
+<h3>Do This Now</h3>
+<p>Write down three triggers you have noticed in your life. For each trigger, note how it makes you feel and what typically happens as a result.</p>
+</div>
+<div class="chapterOne-journal-box">
+<label for="chapter29-journal2"><strong>Your Journal:</strong> What stood out to you?</label>
+<textarea id="chapter29-journal2" placeholder="Type your thoughts here..."></textarea>
+</div>
+</div>
+</section>
+<section aria-label="15-minute reflection break" class="reflection-timer-module">
+<h3>15-Minute Break</h3>
+<p class="timer-encouragement">Take this time to pause, pray, and identify your key triggers before moving forward.</p>
+<div aria-atomic="true" aria-live="polite" class="reflection-timer-display">15:00</div>
+<div class="timer-controls">
+<button class="reflection-timer-btn btn-start" type="button">Start Timer</button>
+<button class="reflection-timer-btn btn-stop" hidden="" type="button">Stop Timer</button>
+<button class="reflection-timer-btn btn-restart" type="button">Restart Timer</button>
+</div>
+<p aria-live="polite" class="timer-completion-message">Time's up. Come back when you're ready.</p>
+<div aria-hidden="true" class="timer-waves">
+<svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="timerWaveSketchGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#3b82f6"></stop>
+<stop offset="50%" stop-color="#a855f7"></stop>
+<stop offset="100%" stop-color="#ec4899"></stop>
+</lineargradient>
+</defs>
+<path class="wave-path" d="M -10,35 C 30,85 70,85 110,35" stroke="url(#timerWaveSketchGrad)"></path>
+<path class="wave-path" d="M -10,45 C 35,95 65,95 110,45" stroke="url(#timerWaveSketchGrad)"></path>
+<path class="wave-path" d="M -10,25 C 25,80 75,80 110,25" stroke="url(#timerWaveSketchGrad)"></path>
+<path class="wave-path" d="M -10,55 C 40,105 60,105 110,55" stroke="url(#timerWaveSketchGrad)"></path>
+<path class="wave-path" d="M -10,40 C 30,90 70,90 110,40" stroke="url(#timerWaveSketchGrad)"></path>
+</svg>
+</div>
+</section>
+<section class="chapterOne-teaching-section" id="section3">
+<div class="chapterOne-teaching-container">
+<h2 class="chapterOne-teaching-title">3. Developing Guardrails to Stay Safe</h2>
+<p class="chapterOne-teaching-text">Guardrails are proactive measures that help you avoid situations where you are more likely to give in to temptation. They act as physical and mental boundaries to keep you on the right path.</p>
+<ul class="chapterOne-bullets">
+<li><strong>Practical Guardrails:</strong></li>
+<li><strong>Time Management:</strong> Set specific times for sleep and wakefulness to avoid idleness during vulnerable hours.</li>
+<li><strong>Device Restrictions:</strong> Use accountability software like Covenant Eyes or screen time restrictions to block inappropriate content.</li>
+<li><strong>Physical Environment:</strong> Avoid being alone in spaces that trigger temptation, such as your bedroom or bathroom.</li>
+<li><strong>Emotional Guardrails:</strong></li>
+<li><strong>Address Emotional Triggers:</strong> Find healthy outlets for emotions, like talking to a friend, journaling, or exercising.</li>
+<li><strong>Practice Gratitude:</strong> Shift your focus from what you lack to what you have by listing three things you are grateful for each day.</li>
+<li><strong>Spiritual Guardrails:</strong></li>
+<li><strong>Prayer and Scripture:</strong> Use God's Word to counter lies and temptation.</li>
+</ul>
+<blockquote class="chapterOne-scripture">
+        "I have hidden Your word in my heart that I might not sin against You."<br/>
+<span class="chapterOne-verseRef">(Psalm 119:11)</span>
+</blockquote>
+<ul class="chapterOne-bullets">
+<li><strong>Accountability:</strong> Stay connected to someone who will pray for you and check in regularly.</li>
+</ul>
+<div class="chapterOne-reflection-area">
+<div class="chapterOne-reflect-box">
+<h3>Reflection Questions</h3>
+<ol>
+<li>What physical guardrails can you implement to protect yourself from temptation?</li>
+<li>How can you address emotional triggers in a healthy way?</li>
+<li>Who can you invite into your journey to hold you accountable?</li>
+</ol>
+</div>
+<div class="chapterOne-journal-box">
+<label for="chapter29-journal3"><strong>Your Journal:</strong> What stood out to you?</label>
+<textarea id="chapter29-journal3" placeholder="Type your thoughts here..."></textarea>
+</div>
+</div>
+</div>
+</section>
+<section class="chapterOne-teaching-section" id="section4">
+<div class="chapterOne-teaching-container">
+<h2 class="chapterOne-teaching-title">4. Maintaining and Adjusting Your Guardrails</h2>
+<ul class="chapterOne-bullets">
+<li><strong>Evaluate Regularly:</strong> Check in with yourself weekly to see if your guardrails are working or need adjustments.</li>
+<li><strong>Stay Flexible:</strong> Life circumstances change, and your boundaries may need to evolve over time.</li>
+<li><strong>Celebrate Progress:</strong> Acknowledge small victories and thank God for helping you stay on track.</li>
+</ul>
+<blockquote class="chapterOne-scripture">
+        "The prudent see danger and take refuge, but the simple keep going and pay the penalty."<br/>
+<span class="chapterOne-verseRef">(Proverbs 27:12)</span>
+</blockquote>
+<div class="chapterOne-action-box">
+<h3>Do This Now</h3>
+<p>List three guardrails you can implement today, and commit to reviewing their effectiveness after one week.</p>
+</div>
+<div class="chapterOne-journal-box">
+<label for="chapter29-journal4"><strong>Your Journal:</strong> What stood out to you?</label>
+<textarea id="chapter29-journal4" placeholder="Type your thoughts here..."></textarea>
+</div>
+</div>
+</section>
+<section class="chapterOne-teaching-section" id="section5">
+<div class="chapterOne-teaching-container">
+<h2 class="chapterOne-teaching-title">5. Moving Forward with Awareness and Wisdom</h2>
+<p class="chapterOne-teaching-text">Understanding triggers and setting up guardrails are acts of wisdom and humility. They show that you recognize your weaknesses and are committed to protecting yourself from falling into sin. While these strategies are practical, true freedom comes from relying on God's strength and grace.</p>
+<p class="chapterOne-teaching-text"><strong>Key Reminder:</strong> Triggers and temptations will always exist, but with God's help, you can resist and walk in victory.</p>
+<div class="chapterOne-journal-box">
+<label for="chapter29-journal5"><strong>Your Journal:</strong> What stood out to you?</label>
+<textarea id="chapter29-journal5" placeholder="Type your thoughts here..."></textarea>
+</div>
+</div>
+</section>
+<section class="chapterOne-prayer-section" id="prayer">
+<div class="chapterOne-prayer-container">
+<h2 class="chapterOne-prayer-title">Prayer for Chapter 29 <i aria-hidden="true" class="fa-solid fa-hands-praying"></i></h2>
+<p class="chapterOne-prayer-text">
+        Heavenly Father,<br/><br/>
         Thank You for giving me the ability to recognize the triggers that lead me into temptation. Help me to be wise
         in setting up guardrails that protect my mind, body, and spirit. When I feel weak, remind me of Your strength
         and grace. Surround me with people who will encourage and support me in my journey. Thank You for being my refuge
-        and guide as I pursue purity and holiness. In Jesus' name, I pray. Amen.
+        and guide as I pursue purity and holiness. In Jesus' name, Amen.
       </p>
-    </div>
-  </section>
-
-  <section class="chapterOne-summary-section">
-    <div class="chapterOne-summary-container">
-      <h2 class="chapterOne-summary-title">Chapter Summary</h2>
-      <ul class="chapterOne-summary-list">
-        <li>Triggers are warning signs that reveal where you need wisdom and preparation.</li>
-        <li>Guardrails protect your mind, emotions, and habits before temptation escalates.</li>
-        <li>Consistent prayer, accountability, and adjustment help you stay on the path of purity.</li>
-      </ul>
-      <div class="chapterOne-reflection-question">
-        <strong>Final Reflection:</strong> Which guardrail will you build first this week, and who will help you stay accountable?
+</div>
+</section>
+<section class="chapterOne-summary-section">
+<div class="chapterOne-summary-container">
+<h2 class="chapterOne-summary-title">Chapter Summary</h2>
+<ul class="chapterOne-summary-list">
+<li>Triggers are warning signs that reveal where you need wisdom and preparation.</li>
+<li>Guardrails protect your mind, emotions, and habits before temptation escalates.</li>
+<li>Consistent prayer, accountability, and adjustment help you stay on the path of purity.</li>
+</ul>
+<div class="chapterOne-reflection-question">
+<strong>Final Reflection:</strong> Which guardrail will you build first this week, and who will help you stay accountable?
       </div>
-      <div class="chapterOne-journal-box">
-        <label for="chapter29-summary"><strong>Your Summary:</strong> What is your biggest takeaway?</label>
-        <textarea id="chapter29-summary" placeholder="Summarize your chapter reflections..."></textarea>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapterOne-export-section">
-    <div class="chapterOne-export-container">
-      <h2 class="chapterOne-export-title">You've Completed Chapter 29</h2>
-      <p class="chapterOne-export-text">You learned to identify your triggers and build guardrails that support long-term freedom.</p>
-      <div class="chapterOne-transition-icons" aria-hidden="true">
-        <span class="chapterOne-transition-line"></span>
-        <span class="chapterOne-transition-icon chapterOne-transition-icon--sparkle"><i class="fa-solid fa-star"></i></span>
-        <span class="chapterOne-transition-icon chapterOne-transition-icon--dove"><i class="fa-solid fa-dove"></i></span>
-        <span class="chapterOne-transition-icon chapterOne-transition-icon--hands"><i class="fa-solid fa-hands-praying"></i></span>
-        <span class="chapterOne-transition-icon chapterOne-transition-icon--sparkle"><i class="fa-solid fa-star"></i></span>
-        <span class="chapterOne-transition-line"></span>
-      </div>
-      <button onclick="exportReflection()" class="chapterOne-export-button">Export Saved Reflections</button>
-    </div>
-  </section>
-
-  <section class="chapterOne-teaching-section">
-    <div class="chapterOne-teaching-container">
-      <h2 class="chapterOne-teaching-title">Continue the Journey</h2>
-      <p class="chapterOne-teaching-text">Use the links below to continue your journey.</p>
-      <div class="chapter-nav" role="navigation" aria-label="Chapter navigation">
-        <a href="chapter28.html" class="chapter-nav-btn prev">&larr; Previous Chapter</a>
-        <a href="chapter30.html" class="chapter-nav-btn next">Next Chapter &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="separated_block last">
-
-      <footer
-        class="footer separated_block_corner"
-        id="footer"
-        role="contentinfo"
-      >
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <div class="footer-nav__col">
-            <p class="footer-nav__heading">Explore</p>
-            <ul class="footer-nav__list">
-              <li><a href="journey.html" class="footer-link">Journey</a></li>
-              <li><a href="prayer.html" class="footer-link">Prayer</a></li>
-              <li><a href="resources.html" class="footer-link">Resources</a></li>
-              <li><a href="about.html" class="footer-link">About</a></li>
-            </ul>
-          </div>
-          <div class="footer-nav__col">
-            <p class="footer-nav__heading">Support</p>
-            <ul class="footer-nav__list">
-              <li><a href="faq.html" class="footer-link">FAQ</a></li>
-              <li><a href="contacts.html" class="footer-link">Contact</a></li>
-              <li><a href="support.html" class="footer-link">Support</a></li>
-            </ul>
-          </div>
-          <div class="footer-nav__col">
-            <p class="footer-nav__heading">Legal</p>
-            <ul class="footer-nav__list">
-              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
-              <li><a href="terms.html" class="footer-link footer-link--dim">Terms of Service</a></li>
-            </ul>
-          </div>
-        </nav>
-        <div class="footer-social">
-          <a href="https://facebook.com" class="social-link">Facebook</a>
-          <a href="https://instagram.com" class="social-link">Instagram</a>
-          <a href="https://youtube.com" class="social-link">YouTube</a>
-        </div>
-        <p class="footer-contact">Email: support@guardiansofpurity.com</p>
-        <p class="footer-copyright">© 2026 Guardians of Purity</p>
-      </footer>
-  </div>
-
-  <script src="js/storage.js"></script>
-  <script src="js/script.js"></script>
-</body>
-
+<div class="chapterOne-journal-box">
+<label for="chapter29-summary"><strong>Your Summary:</strong> What is your biggest takeaway?</label>
+<textarea id="chapter29-summary" placeholder="Summarize your chapter reflections..."></textarea>
+</div>
+</div>
+</section>
+<section class="chapterOne-export-section">
+<div class="chapterOne-export-container">
+<h2 class="chapterOne-export-title">You've Completed Chapter 29</h2>
+<p class="chapterOne-export-text">You learned to identify your triggers and build guardrails that support long-term freedom.</p>
+<div aria-hidden="true" class="chapterOne-transition-icons">
+<span class="chapterOne-transition-line"></span>
+<span class="chapterOne-transition-icon chapterOne-transition-icon--sparkle"><i class="fa-solid fa-star"></i></span>
+<span class="chapterOne-transition-icon chapterOne-transition-icon--dove"><i class="fa-solid fa-dove"></i></span>
+<span class="chapterOne-transition-icon chapterOne-transition-icon--hands"><i class="fa-solid fa-hands-praying"></i></span>
+<span class="chapterOne-transition-icon chapterOne-transition-icon--sparkle"><i class="fa-solid fa-star"></i></span>
+<span class="chapterOne-transition-line"></span>
+</div>
+<button class="chapterOne-export-button" onclick="exportReflection()">Export Saved Reflections</button>
+</div>
+</section>
+<section class="chapterOne-teaching-section">
+<div class="chapterOne-teaching-container">
+<h2 class="chapterOne-teaching-title">Continue the Journey</h2>
+<p class="chapterOne-teaching-text">Use the links below to continue your journey.</p>
+<div aria-label="Chapter navigation" class="chapter-nav" role="navigation">
+<a class="chapter-nav-btn prev" href="chapter28.html">← Previous Chapter</a>
+<a class="chapter-nav-btn next" href="chapter30.html">Next Chapter →</a>
+</div>
+</div>
+</section>
+</main><div class="separated_block last">
+<footer class="footer separated_block_corner" id="footer" role="contentinfo">
+<nav aria-label="Footer navigation" class="footer-nav">
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Explore</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="journey.html">Journey</a></li>
+<li><a class="footer-link" href="prayer.html">Prayer</a></li>
+<li><a class="footer-link" href="resources.html">Resources</a></li>
+<li><a class="footer-link" href="success-stories.html">Stories</a></li>
+<li><a class="footer-link" href="about.html">About</a></li>
+</ul>
+</div>
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Support</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="faq.html">FAQ</a></li>
+<li><a class="footer-link" href="contacts.html">Contact</a></li>
+<li><a class="footer-link" href="support.html">Support</a></li>
+</ul>
+</div>
+<div class="footer-nav__col">
+<p class="footer-nav__heading">Legal</p>
+<ul class="footer-nav__list">
+<li><a class="footer-link" href="privacy-policy.html">Privacy Policy</a></li>
+<li><a class="footer-link" href="terms.html">Terms of Use</a></li>
+</ul>
+</div>
+</nav>
+<div class="footer-app-badge">
+<a aria-label="Download Guardians of Purity on the App Store" class="app-store-badge-link" href="https://apps.apple.com/us/app/guardians-of-purity/id6762563331" rel="noopener noreferrer" target="_blank">
+<img alt="Download on the App Store" class="app-store-badge-img" decoding="async" height="44" loading="lazy" src="img/app-store-badge.svg" width="132"/>
+</a>
+</div>
+<p class="footer-contact">Email: <a href="mailto:support@guardiansofpurity.com">support@guardiansofpurity.com</a></p>
+<p class="footer-copy">© 2026 Guardians of Purity</p>
+</footer>
+</div>
+<script src="js/storage.js?v=20261231"></script>
+<script src="js/script.js?v=20261231"></script>
+<script src="js/v2-ui.js?v=20261231"></script></body>
 </html>
