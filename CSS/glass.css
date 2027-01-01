@@ -1383,3 +1383,557 @@ textarea::placeholder {
 .glass-card, .start-card, .resource-card, .chapter-card, .story-card {
   background: rgba(255, 255, 255, 0.84);
 }
+
+
+/* ============================================================================
+   glass3 — restore parables, missing pictures, spacing, stronger liquid glass
+   ============================================================================ */
+
+/* Parable: original layout — illustration floated right, story in one column */
+.chapterOne-parable-body {
+  display: block;
+  overflow: hidden;
+}
+.chapterOne-parable-body::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.chapterOne-parable-title {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.chapterOne-parable-image {
+  float: right;
+  width: 300px;
+  max-width: 42%;
+  aspect-ratio: 4 / 5;
+  margin: 4px 0 20px 28px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 14px 32px -12px rgba(74, 127, 214, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.45);
+}
+.chapterOne-parable-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.chapterOne-parable-body .chapterOne-paragraph {
+  margin-bottom: 12px;
+}
+.chapterOne-moral-box {
+  clear: both;
+  text-align: center;
+  margin-top: 28px;
+}
+.chapterOne-moral-box strong {
+  display: block;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-style: normal;
+  margin-bottom: 8px;
+  color: var(--gop-purple-deep);
+}
+
+@media (max-width: 767px) {
+  .chapterOne-parable-image {
+    float: none;
+    width: min(280px, 100%);
+    max-width: 100%;
+    margin: 0 auto 18px;
+  }
+}
+
+/* Restored pictures that the redesign hid or dropped */
+.text_overlay_banner_block2 {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.text_overlay_banner_block_picture {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.text_overlay_banner_block_title {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 1;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(15, 23, 42, 0.08);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  color: var(--gop-text);
+}
+
+.chapterOne-section {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(238, 242, 255, 0.70), rgba(244, 240, 255, 0.74)),
+    url("../img/heroes20.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.thirty_one_day_card_content3 {
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.42), rgba(15, 23, 42, 0.52)),
+    url("../img/heroe-image8.webp");
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+  min-height: 72px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.prayer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.prayer .split.right {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.prayer .split.left {
+  order: 2;
+  min-height: 320px;
+  border-radius: var(--radius-lg);
+  background: url("../img/headshot-smiling-materials-engineer-web.webp") center / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+@media (max-width: 767px) {
+  .prayer { grid-template-columns: 1fr; }
+  .prayer .split.left { min-height: 260px; }
+}
+
+/* Consistent gaps for grids and stacks that lost their layout CSS */
+.start-here__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+.start-card__number {
+  align-self: flex-start;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  background: var(--gop-gradient-soft);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+}
+@media (min-width: 1200px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+}
+.real-issue__roots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 24px 0;
+}
+@media (min-width: 768px) {
+  .real-issue__roots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+}
+.shame-truth__split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 24px 0;
+}
+@media (min-width: 768px) {
+  .shame-truth__split { grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+}
+.chapterOne-quote-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+@media (min-width: 768px) {
+  .chapterOne-quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.activity-grid,
+.scripture-grid,
+.trigger-list,
+.contact-buttons,
+.redflag-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.activity-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.scripture-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.trigger-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.contact-buttons { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.redflag-list { grid-template-columns: 1fr; }
+.victory-entries { display: flex; flex-direction: column; gap: 12px; }
+.compass-row {
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+}
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+.subheader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.monthly_prayer_guide_days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-start;
+}
+.monthly_prayer_guide_weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.monthly_prayer_guide_content.unified {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.chapterOne-summary-container,
+.chapterOne-reflection-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.chapterOne-reflection-area { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mast-section--scripture {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.scripture-block { margin-top: 0; }
+.split-container2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 20px;
+}
+.pillar-grid { margin-top: 8px; }
+.thirty_one_day_card_wrapper_main { gap: 20px; }
+
+@media (max-width: 1023px) {
+  .start-here__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .monthly_prayer_guide_content.unified { flex-direction: column; }
+}
+@media (max-width: 767px) {
+  .start-here__grid,
+  .trigger-list,
+  .split-container2,
+  .chapterOne-reflection-area { grid-template-columns: 1fr; }
+  .chapter-nav { flex-direction: column; align-items: stretch; }
+  .chapter-nav .chapter-nav-btn { width: 100%; text-align: center; }
+}
+
+/* Stronger liquid glass: translucency, specular rim, inner glow */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-bg-strong: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-blur: blur(28px) saturate(180%);
+  --glass-blur-sm: blur(22px) saturate(180%);
+  --glass-shadow:
+    0 16px 40px -14px rgba(74, 127, 214, 0.22),
+    0 2px 8px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset -1px 0 0 rgba(186, 210, 255, 0.35),
+    inset 0 0 24px rgba(255, 255, 255, 0.28);
+}
+.glass-card, .start-card, .resource-card, .chapter-card, .story-card,
+.start-card, .resource-card, .topics-card,
+.thirty_one_day_card_wrapper, .featured-card, .emergency-card, .tool-card, .reading-item,
+.reason-card, .root-card, .shame-card, .chapterOne-journal-box, .chapterOne-reflection-question {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.58) 100%);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 28px -10px rgba(74, 127, 214, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 12px 24px -16px rgba(255, 255, 255, 0.9);
+}
+.main_button, .journey-btn, .chapter-nav-btn, .submenu-button, .cta-button {
+  border-radius: var(--radius-pill);
+}
+
+/* Section spacing: heroes that are divs, and privacy boxes that touched */
+main > .fq-hero,
+main > .sp-hero,
+main > .pp-hero,
+main > .about-hero,
+main > .resources-hero,
+main > .stories-hero,
+main > .mast-hero {
+  margin-bottom: var(--space-3);
+}
+.pp-promise, .pp-trust-grid { margin-bottom: 18px; }
+.pp-note { margin-top: 18px; }
+
+/* ============================================================================
+   glass3b — chapter hero progress/meta/jump, reflection timer + waves,
+   jump-to-chapter modal, contacts select chevron
+   ============================================================================ */
+
+/* Chapter hero: progress, reading time and jump button centered under the title */
+.chapterProgress {
+  margin: 16px auto 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.chapterProgress__text {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gop-purple-deep);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgba(74, 127, 214, 0.25);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+.chapterProgress__bar {
+  display: block;
+  width: min(320px, calc(100% - 40px));
+  height: 8px;
+  margin: 0 auto;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 2px rgba(74, 127, 214, 0.18);
+}
+.chapterProgress__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6846A3, #4A7FD6, #2F5EB5);
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.chapterMeta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.chapterMeta__item {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gop-text-secondary);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.chapterMeta__dot { color: var(--gop-text-secondary); font-size: 0.8rem; }
+.chapterOne-content .chapterJumpBtn { margin: 16px auto 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .chapterProgress__fill { transition: none; }
+}
+
+/* Reflection timer: original in-flow position, compact card, waves behind content only while running */
+.reflection-timer-module {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.timer-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.reflection-timer-module.is-running .timer-waves { opacity: 1; }
+.timer-waves svg {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  fill: none !important;
+}
+.timer-waves .wave-path {
+  fill: none !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+}
+.timer-waves .wave-path:nth-child(1) { stroke-width: 4px; opacity: 0.22; }
+.timer-waves .wave-path:nth-child(2) { stroke-width: 5px; opacity: 0.26; }
+.timer-waves .wave-path:nth-child(3) { stroke-width: 3px; opacity: 0.18; }
+.timer-waves .wave-path:nth-child(4) { stroke-width: 4px; opacity: 0.16; }
+.timer-waves .wave-path:nth-child(5) { stroke-width: 3.5px; opacity: 0.24; }
+.reflection-timer-module.is-running .wave-group { animation: gopWaveFlow 14s ease-in-out infinite alternate; }
+@keyframes gopWaveFlow {
+  0% { transform: translate(-2%, 0%); }
+  50% { transform: translate(0%, 1.5%); }
+  100% { transform: translate(2%, 0%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reflection-timer-module.is-running .wave-group { animation: none; }
+}
+.reflection-timer-module > :not(.timer-waves) { position: relative; z-index: 2; }
+.reflection-timer-module h3 { margin-bottom: 10px; }
+.reflection-timer-module .timer-encouragement { margin-bottom: 14px; color: var(--gop-text-secondary); }
+.reflection-timer-display {
+  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.15;
+  color: var(--gop-text);
+  margin: 6px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+.timer-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.timer-completion-message {
+  margin-top: 16px;
+  font-weight: 600;
+  color: #166534;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.timer-completion-message.visible { opacity: 1; }
+
+/* Jump-to-chapter modal (JS opens it by removing the hidden attribute) */
+.chapterModal:not([hidden]) { display: flex; }
+.chapterModal[hidden] { display: none; }
+.chapterModal__backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.32); }
+.chapterModal__panel {
+  position: relative;
+  z-index: 2;
+  width: min(500px, 92%);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 25px 60px -18px rgba(47, 94, 181, 0.35), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+.chapterModal__header {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(104, 70, 163, 0.12);
+}
+.chapterModal__header h2 { font-size: 1.2rem; font-weight: 700; margin: 0; color: var(--gop-text); }
+.chapterModal__close { background: none; border: none; font-size: 1.8rem; line-height: 1; color: var(--gop-text-secondary); cursor: pointer; padding: 0 6px; }
+.chapterModal__searchLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.chapterModal__search {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-bottom: 1px solid rgba(104, 70, 163, 0.12);
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--gop-text);
+  font-family: var(--font-sans);
+}
+.chapterModal__list { flex: 1; overflow-y: auto; padding: 12px; display: grid; gap: 8px; margin-top: 0; }
+.chapterModal__item { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; }
+.chapterModal__num { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--gop-purple-deep); }
+.chapterModal__name { font-size: 0.98rem; font-weight: 600; }
+.chapterModal__item.is-current .chapterModal__num, .chapterModal__item.is-current .chapterModal__name { color: #FFFFFF; }
+.chapterModal__empty { padding: 32px; text-align: center; color: var(--gop-text-secondary); font-style: italic; }
+
+/* Contacts topic select: restore the dropdown chevron */
+select.ct-form__select, select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236846A3' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 14px 14px;
+}
+
+
+/* Respect the hidden attribute (button display rules were overriding it: Start stayed visible while the timer ran) */
+[hidden] { display: none !important; }
+
+/* Chapter 23 hid its journal helper/status lines in the original design */
+.chapter23-premium .chapterOne-journal-helper,
+.chapter23-premium .chapterOne-journal-status { display: none; }
+
+/* Home testimonial attribution sat in a second .testimonial that the original showed (display:flex) */
+.testimonials .testimonial:not(.active) { display: block; }
